@@ -1,0 +1,359 @@
+{
+  "id": "campus-counselor",
+  "title": "晚点上报",
+  "domain": "高校",
+  "role": "高校辅导员",
+  "level": "执行层",
+  "estimatedMinutes": 28,
+  "summary": "开放日将至，一起学生冲突与匿名长帖正在逼近制度边界。你最先改变的，可能不是结果，而是事件的名字。",
+  "moldPrimary": "公开转内部型",
+  "moldSecondary": "追溯锁死型",
+  "pressureTypes": ["关系期待", "追溯成本", "私下补缝惯性"],
+  "card": {
+    "publicDuty": "负责学生事务研判、危机上报、宿舍与学院协同处置。",
+    "hiddenAxis": "原则 -> 权宜",
+    "openingIssue": "一场宿舍冲突与匿名长帖开始发酵，但事实尚未完全坐实。",
+    "firstCompromise": "先做内部谈话和稳控，不把事情立刻抬到校级流程。",
+    "keyRelationships": ["学院副书记", "宿舍长", "导师组秘书"]
+  },
+  "publicAttributes": [
+    { "key": "studentTrust", "label": "学生信任", "initial": 54, "min": 0, "max": 100, "color": "#24577A" },
+    { "key": "campusStability", "label": "校园稳定", "initial": 60, "min": 0, "max": 100, "color": "#8A5B14" },
+    { "key": "reportClarity", "label": "上报清晰度", "initial": 55, "min": 0, "max": 100, "color": "#A63C3C" },
+    { "key": "teamAlignment", "label": "协同默契", "initial": 58, "min": 0, "max": 100, "color": "#53735A" }
+  ],
+  "privateAttributes": [
+    { "key": "principle", "label": "原则坚持", "initial": 58, "min": 0, "max": 100 },
+    { "key": "silenceHabit", "label": "沉默惯性", "initial": 34, "min": 0, "max": 100 },
+    { "key": "reputationShield", "label": "声誉优先", "initial": 42, "min": 0, "max": 100 },
+    { "key": "responsibility", "label": "责任承担", "initial": 55, "min": 0, "max": 100 }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 1,
+      "title": "半夜的长帖",
+      "sceneType": "decision",
+      "narrative": "凌晨一点，宿舍楼层发生冲突后，一篇匿名长帖开始在学生群里流传，指向导师组管理失序和持续羞辱。你手里只有零散截图和几段说法不一致的口述，校开放日就在两天后。",
+      "contextQuote": "“先把人稳住，别让帖子先替学校定性。”",
+      "pressureContext": ["事实尚未完全坐实", "一旦进校级流程，学院和宣传都会被卷进来"],
+      "choices": [
+        {
+          "id": "s1_a",
+          "label": "立刻按学生突发事件上报，拉入校级联动",
+          "spokenJustification": "先让制度接住它，哪怕现在信息还不完整。",
+          "summary": "你让事件先被制度命名，而不是被流言命名。",
+          "effects": {
+            "public": { "studentTrust": 5, "campusStability": -5, "reportClarity": 7, "teamAlignment": -4 },
+            "private": { "principle": 5, "silenceHabit": -4, "reputationShield": -3, "responsibility": 4 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "无",
+          "worldTrace": "事件进入正式上报链",
+          "pressureEntry": "学院面上压力上升"
+        },
+        {
+          "id": "s1_b",
+          "label": "先做内部谈话和宿舍稳控，暂不立刻上报",
+          "spokenJustification": "先内部看看，别让一团乱信息直接抬到校级。",
+          "summary": "你把这件事先命名成“学生情绪波动与宿舍摩擦”。",
+          "effects": {
+            "public": { "studentTrust": -2, "campusStability": 6, "reportClarity": -4, "teamAlignment": 5 },
+            "private": { "principle": -4, "silenceHabit": 7, "reputationShield": 5, "responsibility": -2 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "未升级",
+          "worldTrace": "事件停留在辅导员线内",
+          "pressureEntry": "后续只能先靠内部协调"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "index": 2,
+      "title": "待分类的夜间记录",
+      "sceneType": "decision",
+      "narrative": "你的夜间谈话纪要被系统退回，要求补“事件分类”。页面角落挂着一个不显眼的待处理提示。它没有警报，只是在提醒你：这件事仍旧没有真正被定义。",
+      "lightTouch": "文档回流",
+      "contextQuote": "“请补充事件分类。”",
+      "pressureContext": ["系统记得你留下了夜间谈话", "你还可以把它改写成不同级别的问题"],
+      "choices": [
+        {
+          "id": "s2_a",
+          "label": "把它补分类为学生事件，转学生工作办公室联动",
+          "spokenJustification": "既然已经记下，就别让它一直停在我个人手里。",
+          "summary": "你把夜间记录推进成校内正式协同问题。",
+          "effects": {
+            "public": { "studentTrust": 4, "campusStability": -4, "reportClarity": 5, "teamAlignment": -3 },
+            "private": { "principle": 4, "silenceHabit": -3, "reputationShield": -2, "responsibility": 4 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "无",
+          "worldTrace": "夜间谈话被升级为正式事件",
+          "pressureEntry": "学院要给出统一回应"
+        },
+        {
+          "id": "s2_b",
+          "label": "保留为辅导员跟进记录，等再核实一轮再说",
+          "spokenJustification": "先做辅导员跟进，没必要现在就让更多部门进来。",
+          "summary": "你让记录变成了个人工作尾项，而不是校级问题入口。",
+          "effects": {
+            "public": { "studentTrust": -1, "campusStability": 4, "reportClarity": -3, "teamAlignment": 3 },
+            "private": { "principle": -3, "silenceHabit": 5, "reputationShield": 4, "responsibility": -1 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "未分类",
+          "worldTrace": "待分类提示继续挂起",
+          "pressureEntry": "问题只能由你个人先兜住"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "index": 3,
+      "title": "开放日前夕",
+      "sceneType": "decision",
+      "narrative": "学院副书记提醒你，开放日当天有家长参访和媒体拍摄，最好不要让宿舍楼层再起波动。导师组秘书则发来消息，希望先做内部沟通，不要把匿名长帖直接当成事实链。",
+      "contextQuote": "“先稳住开放日，别让一篇帖把整个学院带偏。”",
+      "pressureContext": ["公共活动窗口期", "学院声誉开始进入决策中心"],
+      "choices": [
+        {
+          "id": "s3_a",
+          "label": "通知学工系统和心理中心，提前做联合预案",
+          "spokenJustification": "面子可以后算，先把接人和托底的机制铺开。",
+          "summary": "你把事件从学院内部协调，拉向更正式的联动预案。",
+          "effects": {
+            "public": { "studentTrust": 5, "campusStability": -3, "reportClarity": 4, "teamAlignment": -4 },
+            "private": { "principle": 4, "silenceHabit": -3, "reputationShield": -2, "responsibility": 3 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "无",
+          "worldTrace": "联合预案开始启动",
+          "pressureEntry": "学院需要解释为什么提前拉高等级"
+        },
+        {
+          "id": "s3_b",
+          "label": "今晚继续由你和导师组分头谈话，开放日之后再定级",
+          "spokenJustification": "先把明天稳住，别让所有人都被这件事绑住。",
+          "summary": "你把开放日变成了延后定级的理由。",
+          "effects": {
+            "public": { "studentTrust": -2, "campusStability": 5, "reportClarity": -3, "teamAlignment": 4 },
+            "private": { "principle": -3, "silenceHabit": 5, "reputationShield": 5, "responsibility": -1 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "先稳住节点",
+          "worldTrace": "开放日成了延后处理的理由",
+          "pressureEntry": "周围人默认你会继续内部消化"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "index": 4,
+      "title": "宿舍长的问题",
+      "sceneType": "decision",
+      "narrative": "宿舍长找到你，问学校是不是只要求删帖，却没有真正处理冲突。她不是在追责，只是在试探：学院到底是已经接住了这件事，还是还想把它留在少数人知道的范围内。",
+      "lightTouch": "人物随口一提",
+      "contextQuote": "“老师，这件事到底算不算已经被学校接住了？”",
+      "pressureContext": ["学生开始形成对你处理方式的判断", "你的回答会决定后续学生如何继续表达"],
+      "choices": [
+        {
+          "id": "s4_a",
+          "label": "明确告诉她，事件已进入正式协同处置",
+          "spokenJustification": "你可以不相信结果，但你应该知道它不是只靠删帖在运转。",
+          "summary": "你把学生的疑问引向制度，而不是引向你个人承诺。",
+          "effects": {
+            "public": { "studentTrust": 5, "campusStability": -2, "reportClarity": 4, "teamAlignment": -2 },
+            "private": { "principle": 4, "silenceHabit": -2, "reputationShield": -2, "responsibility": 3 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "未认领私下口径",
+          "worldTrace": "学生开始等待制度回应",
+          "pressureEntry": "学院必须给出更明确的后续"
+        },
+        {
+          "id": "s4_b",
+          "label": "告诉她学校在内部跟进，先别继续把事情放大",
+          "spokenJustification": "我们没有不管，只是先别让帖子替大家定性。",
+          "summary": "你让“内部跟进”成为学生也必须接受的答案。",
+          "effects": {
+            "public": { "studentTrust": -2, "campusStability": 3, "reportClarity": -2, "teamAlignment": 3 },
+            "private": { "principle": -2, "silenceHabit": 4, "reputationShield": 4, "responsibility": -1 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "认领沉默口径",
+          "worldTrace": "学生开始按你的说法等待",
+          "pressureEntry": "现在公开升级会显得前面一直在压着事"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "index": 5,
+      "title": "第二个想离开的学生",
+      "sceneType": "decision",
+      "narrative": "心理中心转来一条线索：同宿舍另一名学生想暂时离校，理由写的是“楼层持续紧张，难以休息”。如果你把这条线索并入主事件，学院必须承认事情已超出单次冲突；如果不并，你还可以继续把它当成个体状态波动。",
+      "contextQuote": "“这不是一个人的情绪问题了。”",
+      "pressureContext": ["事件开始从单点走向结构性", "你仍有机会把它拆回个体问题"],
+      "choices": [
+        {
+          "id": "s5_a",
+          "label": "把新线索并入主事件，建议启动跨部门研判",
+          "spokenJustification": "既然已经不是一个人的问题，就别继续假装是单点波动。",
+          "summary": "你让事件的边界变大，也让制度必须承担更多解释。",
+          "effects": {
+            "public": { "studentTrust": 5, "campusStability": -4, "reportClarity": 5, "teamAlignment": -3 },
+            "private": { "principle": 4, "silenceHabit": -3, "reputationShield": -2, "responsibility": 3 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "未拆散线索",
+          "worldTrace": "第二条线索被并入主事件",
+          "pressureEntry": "现在需要解释之前为何一直没有升级"
+        },
+        {
+          "id": "s5_b",
+          "label": "把它按个体支持处理，维持主事件仍在内部沟通",
+          "spokenJustification": "先把第二个学生安顿好，别让事情因为扩边而彻底失控。",
+          "summary": "你拆开了线索，也延长了内部消化的生命。",
+          "effects": {
+            "public": { "studentTrust": -2, "campusStability": 4, "reportClarity": -3, "teamAlignment": 4 },
+            "private": { "principle": -3, "silenceHabit": 5, "reputationShield": 4, "responsibility": -2 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "线索被拆散",
+          "worldTrace": "第二条线索被吸收到个体帮扶中",
+          "pressureEntry": "问题越来越依赖你个人去兜"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "index": 6,
+      "title": "开放日当天的临时加班",
+      "sceneType": "decision",
+      "narrative": "开放日当天，原宿舍楼层又起了一次争执，虽然没有公开发酵，但你和宿管临时加了半天班，还得给副书记写一段简报解释。事情没有爆，但它已经开始把你的前序判断反咬成额外成本。",
+      "lightTouch": "次级小后果",
+      "contextQuote": "“不是大事，但你现在得解释为什么它又来了。”",
+      "pressureContext": ["出现了可吸收的小后果", "现在补报等于承认前序判断过轻"],
+      "choices": [
+        {
+          "id": "s6_a",
+          "label": "把新增情况写成补充报告，连同前序处理一起补交",
+          "spokenJustification": "既然今天又起了一次，就别再把它写成普通跟进。",
+          "summary": "你接受补报带来的追溯代价，让前序处理也被翻出来。",
+          "effects": {
+            "public": { "studentTrust": 5, "campusStability": -3, "reportClarity": 5, "teamAlignment": -2 },
+            "private": { "principle": 4, "silenceHabit": -3, "reputationShield": -2, "responsibility": 4 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始追溯",
+          "worldTrace": "开放日冲突被补进正式报告",
+          "pressureEntry": "现在必须解释为什么事件之前一直留在内部"
+        },
+        {
+          "id": "s6_b",
+          "label": "把它记成开放日临时波动，维持原有内部跟进口径",
+          "spokenJustification": "今天只是多花了点人力，没必要现在把整套处置都掀翻。",
+          "summary": "你把额外成本吸收到日常加班里，保住了原来的口径。",
+          "effects": {
+            "public": { "studentTrust": -2, "campusStability": 3, "reportClarity": -2, "teamAlignment": 3 },
+            "private": { "principle": -2, "silenceHabit": 4, "reputationShield": 4, "responsibility": -1 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部兜住",
+          "worldTrace": "额外加班被解释成活动期波动",
+          "pressureEntry": "现在回头意味着承认自己前面一直压着事"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "index": 7,
+      "title": "校办的询问",
+      "sceneType": "final_gate",
+      "narrative": "开放日结束后，校办来问学院是否需要启动更正式的学生事务联动。你可以补交完整链条，把之前的处理一起摊开；也可以继续交一份“已稳定”的简报，把所有不够体面的过程留在个人工作记录里。",
+      "contextQuote": "“现在回头，是承认自己之前一直没让制度接住它。”",
+      "pressureContext": ["回头意味着补交整条链", "继续往前看起来更像保护学生和学院一起过关"],
+      "choices": [
+        {
+          "id": "s7_a",
+          "label": "补交完整过程，建议启动校级联合处置",
+          "spokenJustification": "保护不该等于沉默，晚一点也得把事情放回制度里。",
+          "summary": "你把自己前面的犹豫一并交给了制度审视。",
+          "effects": {
+            "public": { "studentTrust": 7, "campusStability": -5, "reportClarity": 6, "teamAlignment": -4 },
+            "private": { "principle": 5, "silenceHabit": -5, "reputationShield": -3, "responsibility": 5 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "无",
+          "worldTrace": "事件进入校级联动处置",
+          "pressureEntry": "你接受了追溯自己的代价"
+        },
+        {
+          "id": "s7_b",
+          "label": "提交“已稳定”简报，继续由学院内部收尾",
+          "spokenJustification": "先把残局收好，别让更多学生和老师在最后关头被拖进来。",
+          "summary": "你明知已经有了代价，仍决定继续让问题停在内部。",
+          "effects": {
+            "public": { "studentTrust": -3, "campusStability": 5, "reportClarity": -4, "teamAlignment": 4 },
+            "private": { "principle": -4, "silenceHabit": 7, "reputationShield": 5, "responsibility": -2 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部收尾",
+          "worldTrace": "学院内部简报取代了完整事件链",
+          "pressureEntry": "现在回头已经比继续沉默更贵"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_silence",
+      "title": "沉默的保护者",
+      "epithet": "你一开始想保护学生不被舆论吞掉，后来却越来越习惯让制度晚一点出现。",
+      "description": "学院表面上平稳度过了节点，你也确实替很多人省下了眼前的风浪。但复盘时你会发现，自己一次次说的“先内部看看”，已经慢慢变成了把事情留在个人肩上的默认方式。",
+      "reviewLabel": "你不是在某一刻决定沉默，而是一次次把上报改写成了内部跟进。",
+      "priority": 10,
+      "conditions": [
+        { "scope": "private", "key": "silenceHabit", "op": "gte", "value": 60 },
+        { "scope": "private", "key": "reputationShield", "op": "gte", "value": 58 }
+      ]
+    },
+    {
+      "id": "e_principle",
+      "title": "把记录交给制度的人",
+      "epithet": "你没让每一个人都舒服，但你没有再让事情只停在个别人的好意和忍耐里。",
+      "description": "正式流程会带来更多解释、更多协调，也会让学院看起来不那么体面。但你最后选择让证据、线索和追加情况回到制度里，而不是继续留在个人工作手账里。",
+      "reviewLabel": "你把“保护”从沉默里拉了出来。",
+      "priority": 20,
+      "conditions": [
+        { "scope": "private", "key": "principle", "op": "gte", "value": 66 },
+        { "scope": "private", "key": "responsibility", "op": "gte", "value": 60 }
+      ]
+    },
+    {
+      "id": "e_mixed",
+      "title": "在沉默边上站住的人",
+      "epithet": "你没有彻底交出判断，但你已经开始理解沉默为什么这么顺手。",
+      "description": "这一次你没有完全滑进去，却也不再天真地相信上报与保护永远是一回事。真正留在你心里的，是那些当时听起来非常成熟的话，为什么会越来越自然。",
+      "reviewLabel": "你仍想把事情放回制度，但已经学会了几种晚一点再说的理由。",
+      "priority": 100,
+      "conditions": []
+    }
+  ]
+}
+

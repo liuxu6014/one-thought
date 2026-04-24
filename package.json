@@ -1,0 +1,14 @@
+{
+  "name": "one-thought",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:web": "npm --prefix frontend run dev",
+    "build:web": "npm --prefix frontend run build",
+    "lint:web": "npm --prefix frontend run lint",
+    "dev:api": "uv run --directory backend python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "check:api": "uv run --directory backend python -m compileall app",
+    "test:content": "uv run --directory backend python app/scripts/validate_content.py",
+    "test:api": "uv run --directory backend python -m pytest tests/test_config_paths.py -q"
+  }
+}

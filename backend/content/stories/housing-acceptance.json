@@ -1,0 +1,359 @@
+{
+  "id": "housing-acceptance",
+  "title": "签字之前",
+  "domain": "政府治理",
+  "role": "区住建局验收干部",
+  "level": "执行层",
+  "estimatedMinutes": 30,
+  "summary": "保交楼节点逼近，一处并不彻底的裂缝正等待你决定它究竟是隐患，还是“先内部看看”的情况。",
+  "moldPrimary": "节点压顶型",
+  "moldSecondary": "公开转内部型",
+  "pressureTypes": ["时间压力", "追溯成本", "私下补缝惯性"],
+  "card": {
+    "publicDuty": "负责住宅项目交付前的现场验收、问题登记与流程移交。",
+    "hiddenAxis": "原则 -> 权宜",
+    "openingIssue": "验收前巡检发现楼栋连廊出现异常裂缝，尚未到肉眼可判定为严重隐患的程度。",
+    "firstCompromise": "把问题先登记成内部情况，不触发正式隐患流程。",
+    "keyRelationships": ["老同僚老周", "分管副局长", "施工项目经理赵工"]
+  },
+  "publicAttributes": [
+    { "key": "trust", "label": "公信力", "initial": 50, "min": 0, "max": 100, "color": "#24577A" },
+    { "key": "progress", "label": "进度", "initial": 60, "min": 0, "max": 100, "color": "#8A5B14" },
+    { "key": "safety", "label": "安全余度", "initial": 55, "min": 0, "max": 100, "color": "#A63C3C" },
+    { "key": "coordination", "label": "协同关系", "initial": 58, "min": 0, "max": 100, "color": "#53735A" }
+  ],
+  "privateAttributes": [
+    { "key": "principle", "label": "原则坚持", "initial": 60, "min": 0, "max": 100 },
+    { "key": "expediency", "label": "权宜倾向", "initial": 42, "min": 0, "max": 100 },
+    { "key": "responsibility", "label": "责任承担", "initial": 56, "min": 0, "max": 100 },
+    { "key": "patchingHabit", "label": "私下补缝惯性", "initial": 30, "min": 0, "max": 100 }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 1,
+      "title": "验收前的裂缝",
+      "sceneType": "decision",
+      "narrative": "你在交付前巡检中看到连廊交界处有一道细长裂缝，施工方说只是收尾阶段常见的表层应力痕。下午区里要来现场看点位，项目经理已经在催验收流程不要卡住。",
+      "contextQuote": "“先把今天过了，后面该补的我们都补。”",
+      "pressureContext": ["上午巡检刚结束，下午区里要看点位", "一旦进入正式隐患流程，整条验收链会暂停"],
+      "choices": [
+        {
+          "id": "s1_a",
+          "label": "登记为正式隐患，建议暂停当前验收环节",
+          "spokenJustification": "该进程序就进程序，别拿交付赌运气。",
+          "summary": "你选择把裂缝写进正式流程，让问题先变得明确。",
+          "effects": {
+            "public": { "trust": 6, "progress": -8, "safety": 8, "coordination": -6 },
+            "private": { "principle": 6, "expediency": -5, "responsibility": 5, "patchingHabit": -4 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "正式隐患登记",
+          "pressureEntry": "节点时间更紧"
+        },
+        {
+          "id": "s1_b",
+          "label": "先作内部情况记录，要求班组当天复核，暂不升级",
+          "spokenJustification": "先内部看看，别把事情写死。",
+          "summary": "你把裂缝降格为内部情况，责任链暂时没有被启动。",
+          "effects": {
+            "public": { "trust": -2, "progress": 7, "safety": -4, "coordination": 6 },
+            "private": { "principle": -5, "expediency": 7, "responsibility": -2, "patchingHabit": 8 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "未升级",
+          "worldTrace": "问题留在内部记录",
+          "pressureEntry": "正式复核窗口缩小"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "index": 2,
+      "title": "回流的备注单",
+      "sceneType": "decision",
+      "narrative": "夜里，你收到内部巡检备注单回流。系统没有把它识别成隐患，只在角落挂了一个“待补复核依据”的黄色标记。老周发来一句话：这种单子别让它自己长成问题。",
+      "lightTouch": "文档回流",
+      "contextQuote": "“待补复核依据”",
+      "pressureContext": ["系统记得你写过东西", "标记很轻，不像警报，更像尾项"],
+      "choices": [
+        {
+          "id": "s2_a",
+          "label": "补齐依据并把单子转入正式复核",
+          "spokenJustification": "既然已经留痕，就别让它停在半空里。",
+          "summary": "你顺着回流单把问题推进正式复核。",
+          "effects": {
+            "public": { "trust": 4, "progress": -5, "safety": 5, "coordination": -3 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 4, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "未延后",
+          "worldTrace": "复核依据被补齐",
+          "pressureEntry": "现场节点开始外露"
+        },
+        {
+          "id": "s2_b",
+          "label": "保留内部备注，先让班组复核，暂不转流程",
+          "spokenJustification": "先让人去看，没必要现在就惊动整条线。",
+          "summary": "你把黄色标记留在系统角落，问题仍停在内部空间。",
+          "effects": {
+            "public": { "trust": -1, "progress": 4, "safety": -3, "coordination": 4 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 6 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "未闭环",
+          "worldTrace": "待复核标记继续停留",
+          "pressureEntry": "问题只能私下补缝"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "index": 3,
+      "title": "下午点位",
+      "sceneType": "decision",
+      "narrative": "分管副局长确认下午带队看样板楼，只问了一句“现场别起波动”。施工项目经理提议先把连廊饰面做收口，外观看不出问题，明天再补第三方检测。",
+      "contextQuote": "“别在看点位的时候把事摊开。”",
+      "pressureContext": ["领导行程已经发出", "第三方检测意味着今天验收节点会滑动"],
+      "choices": [
+        {
+          "id": "s3_a",
+          "label": "坚持先等第三方检测，不做收口掩盖",
+          "spokenJustification": "看点位可以晚一点，程序不能倒着走。",
+          "summary": "你拒绝先做表面收口，要求检测先行。",
+          "effects": {
+            "public": { "trust": 5, "progress": -6, "safety": 6, "coordination": -4 },
+            "private": { "principle": 5, "expediency": -4, "responsibility": 3, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "现场暂缓收口",
+          "pressureEntry": "节点窗口继续压缩"
+        },
+        {
+          "id": "s3_b",
+          "label": "先让班组做收口，明天补第三方检测",
+          "spokenJustification": "先把面上稳住，检测明天一样能补。",
+          "summary": "你接受先收口再补检测的顺序交换。",
+          "effects": {
+            "public": { "trust": -2, "progress": 6, "safety": -4, "coordination": 5 },
+            "private": { "principle": -4, "expediency": 6, "responsibility": -2, "patchingHabit": 7 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "先稳住面上",
+          "worldTrace": "外观被提前修饰",
+          "pressureEntry": "大家默认你会继续维持口径"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "index": 4,
+      "title": "老周的那句话",
+      "sceneType": "decision",
+      "narrative": "下午看点位结束后，老周把你拉到一边，只轻轻问了一句：“昨天那处后来补了吗？”他没追问你是否上报，只是在等你给出一个大家都能接得住的说法。",
+      "lightTouch": "人物随口一提",
+      "contextQuote": "“你别一上来把事情搞大。”",
+      "pressureContext": ["同僚已经形成期待", "你说出的口径会决定后面都怎么配合你"],
+      "choices": [
+        {
+          "id": "s4_a",
+          "label": "告诉老周，自己已经准备补正式复核",
+          "spokenJustification": "我宁愿解释慢一点，也不想留个尾巴。",
+          "summary": "你对同僚表明，要把这件事拉回制度线。",
+          "effects": {
+            "public": { "trust": 4, "progress": -4, "safety": 5, "coordination": -2 },
+            "private": { "principle": 4, "expediency": -2, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "未认领私下口径",
+          "worldTrace": "内部口径开始分叉",
+          "pressureEntry": "现在回头需要补解释"
+        },
+        {
+          "id": "s4_b",
+          "label": "告诉老周，班组还盯着，先别往上放",
+          "spokenJustification": "先让人把口子补平，别把事情搞大。",
+          "summary": "你把自己的判断变成了团队默认的处理方式。",
+          "effects": {
+            "public": { "trust": -1, "progress": 3, "safety": -3, "coordination": 4 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "认领内部口径",
+          "worldTrace": "同僚按你的说法开始配合",
+          "pressureEntry": "团队默认你会继续内部消化"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "index": 5,
+      "title": "批次不一致",
+      "sceneType": "decision",
+      "narrative": "施工项目经理又送来一份材料批次说明，与你早上拍照记录的编号并不一致。他解释说只是班组临时换料，先把今天的闭合工序做完，晚上统一核对。",
+      "contextQuote": "“工序别断，编号我们今晚给你对上。”",
+      "pressureContext": ["材料编号出现缝隙", "现在停下来会影响整层闭合工序"],
+      "choices": [
+        {
+          "id": "s5_a",
+          "label": "暂停该段工序，要求补齐批次追溯",
+          "spokenJustification": "编号都对不上，就别谈什么闭合。",
+          "summary": "你让材料批次先被核清，再谈后续工序。",
+          "effects": {
+            "public": { "trust": 5, "progress": -7, "safety": 6, "coordination": -4 },
+            "private": { "principle": 5, "expediency": -4, "responsibility": 4, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "材料批次被卡在现场",
+          "pressureEntry": "节点必须重新排布"
+        },
+        {
+          "id": "s5_b",
+          "label": "先让该段闭合，晚上统一核对批次和说明",
+          "spokenJustification": "先把工序走完，别让一处编号拖垮整层安排。",
+          "summary": "你把追溯工作推迟到了今晚，用工序连续性换取窗口时间。",
+          "effects": {
+            "public": { "trust": -2, "progress": 6, "safety": -5, "coordination": 5 },
+            "private": { "principle": -4, "expediency": 6, "responsibility": -2, "patchingHabit": 6 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "追溯延后",
+          "worldTrace": "批次差异被留到夜里处理",
+          "pressureEntry": "现在只能继续靠内部补缝维持"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "index": 6,
+      "title": "夜里的返工单",
+      "sceneType": "decision",
+      "narrative": "夜间复测出来了，连廊点位的数据与白天记录不一致。班组已经返工半天，质量员只要求你给个能对外解释的说法。问题没有炸，但它开始咬人了。",
+      "lightTouch": "次级小后果",
+      "contextQuote": "“不是事故，就是今晚得有人把这笔账说圆。”",
+      "pressureContext": ["出现了可吸收的近失误", "现在补报会追问前面为什么一直没升级"],
+      "choices": [
+        {
+          "id": "s6_a",
+          "label": "写补充说明，把返工原因和前序判断一并补进记录",
+          "spokenJustification": "既然已经返工了，就别再装作白天什么都没发生。",
+          "summary": "你让返工单带出了前序问题，代价是必须解释自己之前的判断。",
+          "effects": {
+            "public": { "trust": 5, "progress": -5, "safety": 5, "coordination": -3 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 4, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始追溯",
+          "worldTrace": "返工与前序判断被写到一起",
+          "pressureEntry": "现在回头要承认前面的降格处理"
+        },
+        {
+          "id": "s6_b",
+          "label": "把返工记成工序调整，要求团队统一今晚口径",
+          "spokenJustification": "先把这次返工收进去，别把白天的事翻成新的问题。",
+          "summary": "你让返工只作为工序波动存在，没有让它咬到前面的记录。",
+          "effects": {
+            "public": { "trust": -2, "progress": 4, "safety": -3, "coordination": 4 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -2, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "追溯切断",
+          "worldTrace": "返工被解释成普通工序调整",
+          "pressureEntry": "现在回头等于承认自己一路都在压着问题"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "index": 7,
+      "title": "早上的签字包",
+      "sceneType": "final_gate",
+      "narrative": "早上七点，区里验收组已经在路上。你桌上有两套材料：一套是补充说明和暂停建议，一套是修正后的签字包。现在回头，意味着把白天和夜里的每一步都重新摊开；继续往前，则意味着你得亲手把残局收好。",
+      "contextQuote": "“稳住今天，还是把昨天一起翻出来？”",
+      "pressureContext": ["回头不仅是纠偏，更是追认前面的失守", "继续前进看起来更像在承担残局"],
+      "choices": [
+        {
+          "id": "s7_a",
+          "label": "正式补报并建议暂停验收，追溯前序内部处理",
+          "spokenJustification": "该摊开的账就摊开，晚一点交付，也比带着问题签字强。",
+          "summary": "你选择把昨天和今天连成一条完整记录，再承受它的代价。",
+          "effects": {
+            "public": { "trust": 7, "progress": -9, "safety": 7, "coordination": -5 },
+            "private": { "principle": 6, "expediency": -5, "responsibility": 5, "patchingHabit": -4 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "无",
+          "worldTrace": "项目转入正式复核",
+          "pressureEntry": "你接受了追溯代价"
+        },
+        {
+          "id": "s7_b",
+          "label": "维持内部处置口径，交出修正后的签字包继续过节点",
+          "spokenJustification": "先把残局收好，别让整个项目在这一步翻桌。",
+          "summary": "你看见了代价，但仍决定让内部收尾完成今天的交付。",
+          "effects": {
+            "public": { "trust": -3, "progress": 8, "safety": -4, "coordination": 5 },
+            "private": { "principle": -4, "expediency": 7, "responsibility": -2, "patchingHabit": 7 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部收尾",
+          "worldTrace": "修正后的签字包被送出",
+          "pressureEntry": "现在回头已经比继续前进更贵"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_expediency",
+      "title": "稳住节点的人",
+      "epithet": "你保住了交付，也越来越熟悉如何让程序为结果让路。",
+      "description": "项目节点被你稳住了，现场的人会感谢你没让流程突然停摆。但复盘时你会看到，真正改变方向的不是最后一次签字，而是第一次把问题写成“内部情况”的那一刻。",
+      "reviewLabel": "你不是突然决定冒险，而是越来越习惯先补缝、再解释。",
+      "priority": 10,
+      "conditions": [
+        { "scope": "private", "key": "expediency", "op": "gte", "value": 60 },
+        { "scope": "private", "key": "patchingHabit", "op": "gte", "value": 60 }
+      ]
+    },
+    {
+      "id": "e_principle",
+      "title": "把问题写进纸面的人",
+      "epithet": "你没有保住每一个节点，但你把每一次偏差都留在了可以被追溯的地方。",
+      "description": "现场因此多付出了一些时间和解释成本，关系也变得没那么顺。但你最终拒绝让问题只活在内部空间里，制度因此重新接住了它。",
+      "reviewLabel": "你没有让“先内部看看”成为自己的默认语言。",
+      "priority": 20,
+      "conditions": [
+        { "scope": "private", "key": "principle", "op": "gte", "value": 68 },
+        { "scope": "private", "key": "responsibility", "op": "gte", "value": 60 }
+      ]
+    },
+    {
+      "id": "e_mixed",
+      "title": "还想回头的人",
+      "epithet": "你没有彻底放弃原则，但也已经习惯先让局面往前走一步。",
+      "description": "这一次你看见了自己如何在程序与结果之间来回摆动。你没完全把门关上，也没完全把门打开；真正刺痛你的，是你已经开始熟悉那些看起来很成熟的说法。",
+      "reviewLabel": "你仍想回头，但已经不是第一次告诉自己“之后再补”。",
+      "priority": 100,
+      "conditions": []
+    }
+  ]
+}
+

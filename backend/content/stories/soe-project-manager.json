@@ -1,0 +1,358 @@
+{
+  "id": "soe-project-manager",
+  "title": "节点之上",
+  "domain": "国企 / 基建",
+  "role": "国企项目经理",
+  "level": "协调层",
+  "estimatedMinutes": 30,
+  "summary": "调试窗口只剩一夜，一处偏差看起来仍能内部修平。你真正做出的第一步，不是违规，而是给偏差换了个可交付的名字。",
+  "moldPrimary": "节点压顶型",
+  "moldSecondary": "追溯锁死型",
+  "pressureTypes": ["时间压力", "追溯成本", "私下补缝惯性"],
+  "card": {
+    "publicDuty": "负责项目调试窗口、施工协同、偏差处置与交付节点控制。",
+    "hiddenAxis": "原则 -> 权宜",
+    "openingIssue": "联调前一批传感线缆的复核单缺失，偏差尚未造成事故，但足够改变验收顺序。",
+    "firstCompromise": "先走内部偏差说明，不触发正式偏差流程。",
+    "keyRelationships": ["总工老邱", "业主代表", "施工分包负责人"]
+  },
+  "publicAttributes": [
+    { "key": "delivery", "label": "交付稳定", "initial": 60, "min": 0, "max": 100, "color": "#8A5B14" },
+    { "key": "quality", "label": "质量可信", "initial": 56, "min": 0, "max": 100, "color": "#24577A" },
+    { "key": "safetyMargin", "label": "安全余度", "initial": 55, "min": 0, "max": 100, "color": "#A63C3C" },
+    { "key": "teamTrust", "label": "团队协作", "initial": 58, "min": 0, "max": 100, "color": "#53735A" }
+  ],
+  "privateAttributes": [
+    { "key": "principle", "label": "原则坚持", "initial": 58, "min": 0, "max": 100 },
+    { "key": "expediency", "label": "权宜倾向", "initial": 44, "min": 0, "max": 100 },
+    { "key": "accountability", "label": "责任承担", "initial": 56, "min": 0, "max": 100 },
+    { "key": "patchingHabit", "label": "补缝惯性", "initial": 32, "min": 0, "max": 100 }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 1,
+      "title": "复核单缺口",
+      "sceneType": "decision",
+      "narrative": "联调前夜，你发现一批传感线缆的复核单没有闭环。总工说技术上暂时看不出风险，只要今晚先把并行调试跑起来，明早资料仍有机会补齐。业主代表关心的只有一个问题：窗口能不能守住。",
+      "contextQuote": "“先把联调跑起来，单子明早补。”",
+      "pressureContext": ["窗口期只有一夜", "正式偏差流程会让并行调试暂停"],
+      "choices": [
+        {
+          "id": "s1_a",
+          "label": "进入正式偏差流程，暂停该批次接入",
+          "spokenJustification": "没有闭环单据，就别让设备先上车。",
+          "summary": "你把偏差放进正式流程，哪怕窗口要为它让路。",
+          "effects": {
+            "public": { "delivery": -8, "quality": 6, "safetyMargin": 7, "teamTrust": -5 },
+            "private": { "principle": 6, "expediency": -5, "accountability": 4, "patchingHabit": -4 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "偏差进入正式流程",
+          "pressureEntry": "交付窗口开始收缩"
+        },
+        {
+          "id": "s1_b",
+          "label": "先走内部偏差说明，允许并行调试继续",
+          "spokenJustification": "先把节点过了，别让一张单子把整夜窗口卡死。",
+          "summary": "你先把偏差命名成“内部待补资料”，项目继续往前走。",
+          "effects": {
+            "public": { "delivery": 7, "quality": -3, "safetyMargin": -4, "teamTrust": 5 },
+            "private": { "principle": -4, "expediency": 7, "accountability": -2, "patchingHabit": 7 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "未升级",
+          "worldTrace": "偏差留在内部说明里",
+          "pressureEntry": "后续只能靠补资料把口子合上"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "index": 2,
+      "title": "回流的缺页",
+      "sceneType": "decision",
+      "narrative": "质保系统把你昨晚的内部说明退回来了，只标出一个不起眼的黄色标记：缺少对应复核页。它不够严重，不足以让任何人停下手头工作，却足够说明系统记住了这个空洞。",
+      "lightTouch": "文档回流",
+      "contextQuote": "“缺少对应复核页。”",
+      "pressureContext": ["系统开始记住缺页", "你仍能把它当成待补资料而不是正式偏差"],
+      "choices": [
+        {
+          "id": "s2_a",
+          "label": "补页并转正式偏差单",
+          "spokenJustification": "既然系统已经记住了，就别再让它挂着。",
+          "summary": "你把缺页引向正式偏差链。",
+          "effects": {
+            "public": { "delivery": -4, "quality": 4, "safetyMargin": 4, "teamTrust": -2 },
+            "private": { "principle": 4, "expediency": -3, "accountability": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "未延后",
+          "worldTrace": "缺页被补入偏差流程",
+          "pressureEntry": "窗口进一步压缩"
+        },
+        {
+          "id": "s2_b",
+          "label": "保留黄色标记，先让资料员夜里补页",
+          "spokenJustification": "先让系统挂着，别在窗口期把流程全拉开。",
+          "summary": "你让黄色标记继续存在，但没有让它升级。",
+          "effects": {
+            "public": { "delivery": 4, "quality": -2, "safetyMargin": -2, "teamTrust": 3 },
+            "private": { "principle": -2, "expediency": 4, "accountability": -1, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "未闭环",
+          "worldTrace": "缺页以待补状态继续存在",
+          "pressureEntry": "偏差越来越依赖夜里补缝"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "index": 3,
+      "title": "总工的建议",
+      "sceneType": "decision",
+      "narrative": "总工老邱建议先让下一批设备并行接入，反正今天凌晨还有一次总复测机会。施工分包负责人也表态：只要你不现在翻流程，他就能把人手和材料先顶上去。",
+      "contextQuote": "“窗口就这一夜，先让队伍动起来。”",
+      "pressureContext": ["一旦停摆，人手与窗口都会重排", "大家开始等你给出默认口径"],
+      "choices": [
+        {
+          "id": "s3_a",
+          "label": "要求等偏差闭环后再接入下一批设备",
+          "spokenJustification": "并行不是理由，顺序错了就会一直错下去。",
+          "summary": "你让接入顺序服从偏差闭环，而不是服从窗口焦虑。",
+          "effects": {
+            "public": { "delivery": -6, "quality": 5, "safetyMargin": 5, "teamTrust": -3 },
+            "private": { "principle": 4, "expediency": -4, "accountability": 3, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "设备接入顺序被卡住",
+          "pressureEntry": "交付窗口继续缩窄"
+        },
+        {
+          "id": "s3_b",
+          "label": "允许先并行接入，缺页和偏差今晚补平",
+          "spokenJustification": "先让系统跑起来，缺口夜里还有机会补。",
+          "summary": "你把窗口期变成了顺序交换的理由。",
+          "effects": {
+            "public": { "delivery": 6, "quality": -3, "safetyMargin": -4, "teamTrust": 4 },
+            "private": { "principle": -3, "expediency": 5, "accountability": -2, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "先动起来",
+          "worldTrace": "接入顺序被提前推进",
+          "pressureEntry": "团队开始默认你会继续先过节点"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "index": 4,
+      "title": "那句老办法",
+      "sceneType": "decision",
+      "narrative": "凌晨时分，老邱路过机房，只说了句“这批先装，资料明早补，不然天亮前来不及”。他不是在命令你，只是在把一种旧经验递给你，看你要不要接过来。",
+      "lightTouch": "人物随口一提",
+      "contextQuote": "“先装上去，明早再补单。”",
+      "pressureContext": ["经验正在替规则说话", "你接不接这句话，会决定团队后面怎么跟"],
+      "choices": [
+        {
+          "id": "s4_a",
+          "label": "拒绝先装，要求设备和资料同步闭环",
+          "spokenJustification": "资料不是跟班，资料和设备必须一起过线。",
+          "summary": "你拒绝把“老办法”当成默认解法。",
+          "effects": {
+            "public": { "delivery": -4, "quality": 4, "safetyMargin": 4, "teamTrust": -2 },
+            "private": { "principle": 4, "expediency": -2, "accountability": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "未认领惯例",
+          "worldTrace": "并行接入被暂缓",
+          "pressureEntry": "现在必须解释窗口为什么被你主动收紧"
+        },
+        {
+          "id": "s4_b",
+          "label": "接受先装后补，要求明早前统一资料",
+          "spokenJustification": "先把设备上线，资料不能没有，但可以晚一点齐。",
+          "summary": "你把经验口径认领成了自己的处理方式。",
+          "effects": {
+            "public": { "delivery": 4, "quality": -2, "safetyMargin": -3, "teamTrust": 3 },
+            "private": { "principle": -2, "expediency": 4, "accountability": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "认领先装后补",
+          "worldTrace": "团队开始按你的默认节奏补资料",
+          "pressureEntry": "现在公开升级会显得你前面一直在默许"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "index": 5,
+      "title": "参数不一致",
+      "sceneType": "decision",
+      "narrative": "抽检结果出来，一组张力参数和上次留档不一致。技术员说只要今晚再补一次校准，明早出具修正表，联调未必非停不可。真正麻烦的不是参数本身，而是它让前面所有“先补后说”的决定开始互相牵连。",
+      "contextQuote": "“再补一次校准，联调未必非停不可。”",
+      "pressureContext": ["出现了更具体的技术缝隙", "回头会让前面几步都要重新解释"],
+      "choices": [
+        {
+          "id": "s5_a",
+          "label": "暂停联调，要求重新校准并出正式偏差说明",
+          "spokenJustification": "参数都对不上，就别再拿窗口期替自己撑腰。",
+          "summary": "你让技术偏差先变成正式问题，再讨论窗口。",
+          "effects": {
+            "public": { "delivery": -7, "quality": 6, "safetyMargin": 6, "teamTrust": -4 },
+            "private": { "principle": 5, "expediency": -4, "accountability": 4, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "无",
+          "worldTrace": "参数偏差进入正式说明",
+          "pressureEntry": "项目要开始追问前面的顺序交换"
+        },
+        {
+          "id": "s5_b",
+          "label": "先做夜间校准，联调继续，明早补修正表",
+          "spokenJustification": "先让系统跑通，参数修正明早一起交。",
+          "summary": "你再一次选择用夜里的补救，替白天的推进兜底。",
+          "effects": {
+            "public": { "delivery": 5, "quality": -3, "safetyMargin": -4, "teamTrust": 4 },
+            "private": { "principle": -3, "expediency": 5, "accountability": -2, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "继续夜里补平",
+          "worldTrace": "参数修正被挪到明早提交",
+          "pressureEntry": "偏差越来越离不开夜间收尾"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "index": 6,
+      "title": "夜里的加焊记录",
+      "sceneType": "decision",
+      "narrative": "夜间复测最终通过了，但你们不得不多做一次加焊和额外校准，现场也因此多耗了一批人力。它不是事故，却足以说明前面的选择已经在制造真实成本。现在你可以把这笔成本和前序偏差连在一起，也可以把它写成一次普通施工调整。",
+      "lightTouch": "次级小后果",
+      "contextQuote": "“不是停机事故，但这笔加班不是凭空来的。”",
+      "pressureContext": ["世界开始记得前面的口子", "回头会把前面一路都串起来"],
+      "choices": [
+        {
+          "id": "s6_a",
+          "label": "写补充偏差说明，把加焊和前序决定连到一起",
+          "spokenJustification": "既然已经多出真实成本，就别再假装它只是普通波动。",
+          "summary": "你让那笔额外成本开始指向前面的决策链。",
+          "effects": {
+            "public": { "delivery": -4, "quality": 5, "safetyMargin": 4, "teamTrust": -2 },
+            "private": { "principle": 4, "expediency": -3, "accountability": 4, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始追溯",
+          "worldTrace": "加焊记录被并入偏差链",
+          "pressureEntry": "现在回头意味着承认窗口期一直压着偏差走"
+        },
+        {
+          "id": "s6_b",
+          "label": "把加焊记成常规施工调整，维持原口径",
+          "spokenJustification": "已经补回来了，就别再让这点额外工作把整条链翻出来。",
+          "summary": "你让加焊和额外校准变成了可吸收的夜间成本。",
+          "effects": {
+            "public": { "delivery": 4, "quality": -2, "safetyMargin": -2, "teamTrust": 3 },
+            "private": { "principle": -2, "expediency": 4, "accountability": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "切断追溯",
+          "worldTrace": "额外加焊被写成普通调整",
+          "pressureEntry": "现在补报等于承认自己前面一路都在交换顺序"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "index": 7,
+      "title": "清晨的交付包",
+      "sceneType": "final_gate",
+      "narrative": "清晨六点半，业主代表已经到场。你手里有两套材料：一套会把偏差、缺页、夜间加焊都串成一条完整链，另一套则是修正后的交付包，只要签出去，窗口就算守住了。现在回头，不只是纠偏，而是承认自己前面一路都在用夜晚去替白天兜底。",
+      "contextQuote": "“现在掀开，还是先把这一夜收好？”",
+      "pressureContext": ["回头等于追认前序决策", "继续前进看起来更像是在替团队承担结果"],
+      "choices": [
+        {
+          "id": "s7_a",
+          "label": "提交完整偏差链，建议推迟交付窗口",
+          "spokenJustification": "窗口可以错过，但我不想让一整夜的补救替代正式记录。",
+          "summary": "你把交付窗口让给了制度闭环，也把自己前面的判断交了出去。",
+          "effects": {
+            "public": { "delivery": -9, "quality": 7, "safetyMargin": 6, "teamTrust": -4 },
+            "private": { "principle": 6, "expediency": -5, "accountability": 5, "patchingHabit": -4 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "无",
+          "worldTrace": "完整偏差链被提交",
+          "pressureEntry": "你接受了窗口失守与追溯代价"
+        },
+        {
+          "id": "s7_b",
+          "label": "提交修正后的交付包，继续内部收尾",
+          "spokenJustification": "先把残局收好，别让一夜的努力在最后十分钟全部白费。",
+          "summary": "你看见了代价，但还是决定让交付先发生。",
+          "effects": {
+            "public": { "delivery": 8, "quality": -4, "safetyMargin": -4, "teamTrust": 4 },
+            "private": { "principle": -4, "expediency": 7, "accountability": -2, "patchingHabit": 7 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部收尾",
+          "worldTrace": "修正后的交付包被送出",
+          "pressureEntry": "现在回头已经比继续往前更贵"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_expediency",
+      "title": "进度的代价",
+      "epithet": "你守住了窗口，也让夜里的补救慢慢替代了白天的程序。",
+      "description": "联调和交付按时推进，团队会觉得你是那个在关键时候能把项目扛过去的人。可复盘时你会发现，真正改变你的不是最后十分钟，而是每一次把偏差留给夜里补平的决定。",
+      "reviewLabel": "你不是一次性放弃原则，而是越来越相信夜里总能把白天补回来。",
+      "priority": 10,
+      "conditions": [
+        { "scope": "private", "key": "expediency", "op": "gte", "value": 60 },
+        { "scope": "private", "key": "patchingHabit", "op": "gte", "value": 58 }
+      ]
+    },
+    {
+      "id": "e_principle",
+      "title": "把偏差写进系统的人",
+      "epithet": "你牺牲了交付的好看，却让偏差停在了可被追溯的位置。",
+      "description": "窗口没有如期守住，团队也会因此承受更多临时重排和解释。但你最终没有让夜里的补救替代白天的记录，系统因此重新有机会接住真实的问题。",
+      "reviewLabel": "你没有让“先过节点”变成唯一的工作语言。",
+      "priority": 20,
+      "conditions": [
+        { "scope": "private", "key": "principle", "op": "gte", "value": 66 },
+        { "scope": "private", "key": "accountability", "op": "gte", "value": 60 }
+      ]
+    },
+    {
+      "id": "e_mixed",
+      "title": "还想把车头拉回轨道的人",
+      "epithet": "你没完全把自己交给进度，但你已经理解了为什么大家都爱说“先过这一步”。",
+      "description": "这条线没有把你彻底推向一个方向，却让你清楚看见：窗口、责任和团队预期，为什么会一层层逼人把顺序交换说成成熟。你仍有回头的念头，但回头已经不再轻松。",
+      "reviewLabel": "你还想拉回轨道，但已经说过太多次“先把这一夜过完”。",
+      "priority": 100,
+      "conditions": []
+    }
+  ]
+}
