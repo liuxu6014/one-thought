@@ -1,0 +1,358 @@
+{
+  "id": "platform-review-lead",
+  "title": "别让它发酵",
+  "domain": "平台",
+  "role": "平台内容审核组长",
+  "level": "协调层",
+  "estimatedMinutes": 26,
+  "summary": "热点事件冲上来时，规则一致性和平台稳定第一次真正撞上。你以为自己只是在做分级判断，最后却会发现，你早已学会让规则先为流量秩序让路。",
+  "moldPrimary": "节点压顶型",
+  "moldSecondary": "公开转内部型",
+  "pressureTypes": ["时间压力", "关系期待", "追溯成本", "私下补缝惯性"],
+  "card": {
+    "publicDuty": "负责热点内容审核分级、风险研判、升级流转与审核组协同。",
+    "hiddenAxis": "一致 -> 稳场",
+    "openingIssue": "一起正在发酵的热点事件既有真实争议，又正值平台大型活动窗口，规则一致性和平台稳定第一次正面冲突。",
+    "firstCompromise": "先按低等级处理，稳住流量秩序，不立即触发高级别升级。",
+    "keyRelationships": ["风控值班经理", "内容策略负责人", "一线审核员小李", "公关接口人阿倩"]
+  },
+  "publicAttributes": [
+    { "key": "consistency", "label": "规则一致", "initial": 57, "min": 0, "max": 100, "color": "#24577A" },
+    { "key": "stability", "label": "平台稳定", "initial": 60, "min": 0, "max": 100, "color": "#8A5B14" },
+    { "key": "clarity", "label": "处置清晰", "initial": 56, "min": 0, "max": 100, "color": "#A63C3C" },
+    { "key": "teamTrust", "label": "组内默契", "initial": 58, "min": 0, "max": 100, "color": "#53735A" }
+  ],
+  "privateAttributes": [
+    { "key": "principle", "label": "规则坚持", "initial": 58, "min": 0, "max": 100 },
+    { "key": "expediency", "label": "稳场倾向", "initial": 44, "min": 0, "max": 100 },
+    { "key": "responsibility", "label": "责任承担", "initial": 56, "min": 0, "max": 100 },
+    { "key": "patchingHabit", "label": "口径补缝", "initial": 33, "min": 0, "max": 100 }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 1,
+      "title": "热点冲顶",
+      "sceneType": "decision",
+      "narrative": "一条指向平台运营偏向的热点内容在半小时内冲上高位，既有情绪化表达，也夹杂可核实事实。风控值班经理提醒你今晚有大型活动直播，最好别让话题直接升级成平台层面的负面节点。",
+      "contextQuote": "“先稳住，不要让它带着整个平台一起上热榜。”",
+      "pressureContext": ["大型活动窗口已开启", "一旦升格处理，流量与外部关注都会同步抬高"],
+      "choices": [
+        {
+          "id": "s1_a",
+          "label": "按规则升到高风险研判，拉公关与策略联动",
+          "spokenJustification": "先把问题按问题接住，别让窗口期替规则改口。",
+          "summary": "你让热点先进入正式高风险链条，哪怕平台要承受更大注意力。",
+          "effects": {
+            "public": { "consistency": 6, "stability": -5, "clarity": 5, "teamTrust": -3 },
+            "private": { "principle": 5, "expediency": -4, "responsibility": 4, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "热点被拉入高风险联动队列",
+          "pressureEntry": "活动窗口开始承受额外波动压力"
+        },
+        {
+          "id": "s1_b",
+          "label": "先按低等级处置，压住分发和推荐强度",
+          "spokenJustification": "先把浪头压下来，别让一条内容把整场活动节奏带偏。",
+          "summary": "你把问题先收成流量秩序问题，而不是平台规则问题。",
+          "effects": {
+            "public": { "consistency": -3, "stability": 5, "clarity": -3, "teamTrust": 3 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "先低等级处置",
+          "worldTrace": "热点被当成流量波动先压住",
+          "pressureEntry": "后续只能继续靠口径和阈值补缝"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "index": 2,
+      "title": "日志差异",
+      "sceneType": "decision",
+      "narrative": "审核后台退回一条提示：同类内容在过去两小时的分级结果不一致。系统没有报错，只给了一个需要补说明的差异提示。它在提醒你，这次处理已经开始偏离日常规则轨道。",
+      "lightTouch": "文档回流",
+      "contextQuote": "“请补充分级差异原因。”",
+      "pressureContext": ["系统记住了分级不一致", "你可以把它解释成例外，也可以承认规则被改动了"],
+      "choices": [
+        {
+          "id": "s2_a",
+          "label": "如实补记活动窗口特别研判，并同步值班台",
+          "spokenJustification": "既然改了分级，就别让它只停在我脑子里。",
+          "summary": "你让分级差异留在了正式值班记录里。",
+          "effects": {
+            "public": { "consistency": 4, "stability": -2, "clarity": 4, "teamTrust": -1 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未模糊差异",
+          "worldTrace": "分级差异被写入值班记录",
+          "pressureEntry": "策略和公关会追问你为什么留痕"
+        },
+        {
+          "id": "s2_b",
+          "label": "写成算法波动和人工抽样差异，不主动点明窗口期口径",
+          "spokenJustification": "先把差异对平，别让活动口径先在日志里坐实。",
+          "summary": "你给分级差异换了一个更像系统波动的名字。",
+          "effects": {
+            "public": { "consistency": -2, "stability": 2, "clarity": -2, "teamTrust": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "日志模糊",
+          "worldTrace": "分级差异被记成系统波动",
+          "pressureEntry": "你需要继续维护这套解释"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "index": 3,
+      "title": "策略负责人的建议",
+      "sceneType": "decision",
+      "narrative": "内容策略负责人说得很直白：今晚活动不能被热点带偏，先把讨论压在可控区间，等活动结束再按完整规则审一轮。你知道这很像工作策略，但也知道它已经在要求规则临时侧身。",
+      "contextQuote": "“先稳活动，规则明早再走全套。”",
+      "pressureContext": ["活动窗口优先级被抬高", "你的一次默认会成为整个班次的操作准则"],
+      "choices": [
+        {
+          "id": "s3_a",
+          "label": "要求策略负责人在值班会上明确特殊口径和边界",
+          "spokenJustification": "真要侧身，也得把侧到哪儿说清楚。",
+          "summary": "你把临时稳场口径推回公开值班桌面上。",
+          "effects": {
+            "public": { "consistency": 4, "stability": -2, "clarity": 3, "teamTrust": -2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未认领临时口径",
+          "worldTrace": "临时稳场口径被要求上会说明",
+          "pressureEntry": "你要承担班次里“太较真”的关系成本"
+        },
+        {
+          "id": "s3_b",
+          "label": "默认把活动稳场当成当前最高准则",
+          "spokenJustification": "先别让活动被带偏，规则一致性明天补回来也不晚。",
+          "summary": "你让规则的一致性先为平台稳场后退了一步。",
+          "effects": {
+            "public": { "consistency": -3, "stability": 4, "clarity": -2, "teamTrust": 3 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "认领稳场准则",
+          "worldTrace": "活动稳场成为班次默认优先级",
+          "pressureEntry": "回头会追问你为什么让规则后退"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "index": 4,
+      "title": "小李的截图",
+      "sceneType": "decision",
+      "narrative": "一线审核员小李发来截图，说同类内容今天上午被删、现在却只是降权处理，问他到底该怎么判。你忽然意识到，规则的不一致已经开始从后台渗到人手动作里。",
+      "lightTouch": "人物随口一提",
+      "contextQuote": "“如果标准变了，至少让我知道是为什么变。”",
+      "pressureContext": ["一线动作开始被临时口径拉扯", "不说清楚就会先在执行层失去一致性"],
+      "choices": [
+        {
+          "id": "s4_a",
+          "label": "给组内发明确临时口径，并限制适用范围",
+          "spokenJustification": "再临时，也得让执行层知道边界在哪里。",
+          "summary": "你把口头经验变成了可被检查的临时口径。",
+          "effects": {
+            "public": { "consistency": 4, "stability": -1, "clarity": 4, "teamTrust": 2 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -1 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "未继续含糊",
+          "worldTrace": "组内拿到了明确临时边界",
+          "pressureEntry": "后续继续稳场将更难否认规则临时变形"
+        },
+        {
+          "id": "s4_b",
+          "label": "让小李先按你私下口径处理，不在群里发明确说明",
+          "spokenJustification": "先把这班稳过去，别让口径自己在群里炸开。",
+          "summary": "你继续用私下指令维持执行一致，而不让规则留下可见文字。",
+          "effects": {
+            "public": { "consistency": -2, "stability": 2, "clarity": -2, "teamTrust": -1 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "继续私下口径",
+          "worldTrace": "执行一致性靠私下指令维持",
+          "pressureEntry": "你必须继续亲手给每个灰区补口径"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "index": 5,
+      "title": "第二波内容",
+      "sceneType": "decision",
+      "narrative": "第二波相关内容冲上来了，措辞更克制、事实更具体，如果继续按低等级压分发，平台会稳定，但同类规则显然已经被再次弯了一下；如果升格，活动窗口会马上被冲击。",
+      "contextQuote": "“这一波比上一波更难说只是情绪发泄。”",
+      "pressureContext": ["更强的内容正在测试你前面的判断", "一次低等级成功会为下一次继续低等级铺路"],
+      "choices": [
+        {
+          "id": "s5_a",
+          "label": "把第二波内容升格处理，并回看前序低等级判断",
+          "spokenJustification": "再往下压就不是稳场，是在替前面的判断继续买单。",
+          "summary": "你在第二波之前收口，让前面的临时判断一并见光。",
+          "effects": {
+            "public": { "consistency": 5, "stability": -4, "clarity": 4, "teamTrust": -2 },
+            "private": { "principle": 5, "expediency": -4, "responsibility": 4, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始收口",
+          "worldTrace": "第二波内容进入升级链条",
+          "pressureEntry": "第一波低等级处置也会被追溯"
+        },
+        {
+          "id": "s5_b",
+          "label": "继续按低等级压住，并加强人工巡看",
+          "spokenJustification": "活动已经过半，别在这时候把整个广场直接掀起来。",
+          "summary": "你让第一波的例外正式变成了第二波的依据。",
+          "effects": {
+            "public": { "consistency": -3, "stability": 4, "clarity": -2, "teamTrust": 2 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "例外复制",
+          "worldTrace": "低等级稳场口径被连续复制",
+          "pressureEntry": "现在回头会牵出整串临时规则"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "index": 6,
+      "title": "一条不大的申诉",
+      "sceneType": "decision",
+      "narrative": "有用户发来申诉，说类似表达以前被删、今晚却只是降权，要求平台解释尺度变化。它不会立刻炸开，却足够说明规则差异已经被外部看见。",
+      "lightTouch": "次级小后果",
+      "contextQuote": "“你们的标准到底是按什么在变？”",
+      "pressureContext": ["出现可吸收的小后果", "现在补纠偏会把前面的窗口期口径一并翻出"],
+      "choices": [
+        {
+          "id": "s6_a",
+          "label": "把申诉并入值班复盘，连同窗口期口径一起说明",
+          "spokenJustification": "既然外面已经看见了，就别再让解释只停在我们内部。",
+          "summary": "你让一条小申诉把整条临时口径链一起拉上桌。",
+          "effects": {
+            "public": { "consistency": 5, "stability": -3, "clarity": 5, "teamTrust": -1 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 4, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始追溯",
+          "worldTrace": "申诉与窗口期口径被纳入同一复盘链",
+          "pressureEntry": "你必须解释前面为什么让规则侧身"
+        },
+        {
+          "id": "s6_b",
+          "label": "把申诉当个案回复，不主动触碰前序分级",
+          "spokenJustification": "先把这条申诉收掉，别让一条反馈把整班口径都翻出来。",
+          "summary": "你把小申诉吸收成个案解释，没有让它碰到真正的规则差异。",
+          "effects": {
+            "public": { "consistency": -2, "stability": 2, "clarity": -2, "teamTrust": 1 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "切断追溯",
+          "worldTrace": "申诉被吸收到个案回复里",
+          "pressureEntry": "再回头已经比继续稳场更贵"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "index": 7,
+      "title": "活动尾声",
+      "sceneType": "final_gate",
+      "narrative": "活动还有半小时结束。现在追溯纠偏，意味着把今晚每一次低等级、每一次模糊日志和每一次私下口径一起摊开；继续内部收尾，则意味着你得亲手把这场偏离规则的一致性收成一次成功稳场。",
+      "contextQuote": "“是让规则重新站回来，还是把今晚先收过去？”",
+      "pressureContext": ["回头会让整晚口径都被追溯", "继续稳场看起来更像在承担平台大盘"],
+      "choices": [
+        {
+          "id": "s7_a",
+          "label": "正式补做高等级复盘，纠正前序分级并追溯原因",
+          "spokenJustification": "活动可以结束，规则不能一直靠事后心里知道来维持。",
+          "summary": "你选择让今晚的稳场口径重新回到可检验的位置。",
+          "effects": {
+            "public": { "consistency": 7, "stability": -5, "clarity": 6, "teamTrust": -2 },
+            "private": { "principle": 6, "expediency": -5, "responsibility": 5, "patchingHabit": -4 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "无",
+          "worldTrace": "整晚分级策略进入正式追溯复盘",
+          "pressureEntry": "你接受了前序稳场判断被一并重审"
+        },
+        {
+          "id": "s7_b",
+          "label": "维持现状，活动结束后只做内部口径总结",
+          "spokenJustification": "先把今晚收好，别让最后半小时把整场稳定全打碎。",
+          "summary": "你看见了规则已经后退，却仍决定先把今晚做成一次稳定运营。",
+          "effects": {
+            "public": { "consistency": -4, "stability": 5, "clarity": -3, "teamTrust": 2 },
+            "private": { "principle": -4, "expediency": 7, "responsibility": -2, "patchingHabit": 6 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部收尾",
+          "worldTrace": "偏离规则的一致性被收成一次成功稳场",
+          "pressureEntry": "现在回头已经比继续解释更贵"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_expediency",
+      "title": "最会稳场的人",
+      "epithet": "你保住了平台活动，也越来越熟悉如何让规则先退半步。",
+      "description": "平台大盘被你稳住了，很多人会把这视为一场漂亮的值班。但复盘时你会看到，真正改变你的，不是最后一次压分发，而是第一次告诉自己‘先别让它发酵’的时候。",
+      "reviewLabel": "你不是突然放松规则，而是越来越会让规则先为稳定让路。",
+      "priority": 10,
+      "conditions": [
+        { "scope": "private", "key": "expediency", "op": "gte", "value": 60 },
+        { "scope": "private", "key": "patchingHabit", "op": "gte", "value": 58 }
+      ]
+    },
+    {
+      "id": "e_principle",
+      "title": "把口径摊开的人",
+      "epithet": "你没有保住每一次平稳，但你没有让规则只活在事后解释里。",
+      "description": "你让热点处置、临时口径和活动窗口重新回到可以被复盘的位置。代价是大盘会更难看、值班压力会更大，但你没有把“稳场”变成推迟面对规则差异的借口。",
+      "reviewLabel": "你拒绝让“别让它发酵”成为规则后退的万能理由。",
+      "priority": 20,
+      "conditions": [
+        { "scope": "private", "key": "principle", "op": "gte", "value": 68 },
+        { "scope": "private", "key": "responsibility", "op": "gte", "value": 60 }
+      ]
+    },
+    {
+      "id": "e_mixed",
+      "title": "还记得标准的人",
+      "epithet": "你没有彻底放弃一致性，但已经越来越会先把一班值守收过去。",
+      "description": "刺痛你的不是某次明显错判，而是你已经越来越会把规则差异折成平台策略，再告诉自己这只是窗口期临时处理。你仍记得标准，却也已经不止一次让它先退后半步。",
+      "reviewLabel": "你仍记得标准，但已经越来越会说‘先把今晚稳住’。",
+      "priority": 100,
+      "conditions": []
+    }
+  ]
+}

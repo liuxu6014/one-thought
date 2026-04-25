@@ -1,0 +1,358 @@
+{
+  "id": "safety-vice-mayor",
+  "title": "还来得及收好",
+  "domain": "政府治理",
+  "role": "镇政府分管安全副镇长",
+  "level": "管理层",
+  "estimatedMinutes": 31,
+  "summary": "招商项目点火在即，厂房消防隐患却还没有彻底闭环。真正把你推向某种人的，不是最后那次签字，而是第一次把风险叫成“先内部盯住”。",
+  "moldPrimary": "追溯锁死型",
+  "moldSecondary": "节点压顶型",
+  "pressureTypes": ["时间压力", "追溯成本", "关系期待", "私下补缝惯性"],
+  "card": {
+    "publicDuty": "负责镇域重点招商项目的开工协调、安全督办与部门联动处置。",
+    "hiddenAxis": "原则 -> 权宜",
+    "openingIssue": "重点招商厂房赶工装修，自动喷淋和防火分区仍有缺口，但项目方坚持按原定节点点火投产。",
+    "firstCompromise": "先要求企业内部盯整改，不立即触发正式停工流程。",
+    "keyRelationships": ["镇党委书记", "招商主管", "消防监督员老宋", "企业项目总监韩总"]
+  },
+  "publicAttributes": [
+    { "key": "stability", "label": "局面稳定", "initial": 58, "min": 0, "max": 100, "color": "#24577A" },
+    { "key": "progress", "label": "项目进度", "initial": 61, "min": 0, "max": 100, "color": "#8A5B14" },
+    { "key": "riskControl", "label": "风险控制", "initial": 55, "min": 0, "max": 100, "color": "#A63C3C" },
+    { "key": "departmentTrust", "label": "部门协同", "initial": 57, "min": 0, "max": 100, "color": "#53735A" }
+  ],
+  "privateAttributes": [
+    { "key": "principle", "label": "原则坚持", "initial": 59, "min": 0, "max": 100 },
+    { "key": "expediency", "label": "权宜倾向", "initial": 44, "min": 0, "max": 100 },
+    { "key": "responsibility", "label": "责任承担", "initial": 56, "min": 0, "max": 100 },
+    { "key": "patchingHabit", "label": "补缝惯性", "initial": 33, "min": 0, "max": 100 }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 1,
+      "title": "点火前夜",
+      "sceneType": "decision",
+      "narrative": "企业项目总监把开工仪式流程发到你手机上，第二天一早市里领导就要来剪彩。消防监督员老宋私下提醒你，喷淋联动还没做完，夹层材料堆放也没完全清掉。现在发停工，节点肯定炸；不发，整个风险就先被你接住。",
+      "contextQuote": "“先把明天顶过去，整改我们今晚盯着做。”",
+      "pressureContext": ["市里观摩窗口已经定死", "一旦正式停工，前面几轮协调都要被追问"],
+      "choices": [
+        {
+          "id": "s1_a",
+          "label": "要求立即暂停点火准备，启动正式隐患处置流程",
+          "spokenJustification": "该停就停，别拿全镇脸面去赌厂房今晚能补完。",
+          "summary": "你让消防隐患先进入正式流程，哪怕明天的场面很难看。",
+          "effects": {
+            "public": { "stability": -5, "progress": -8, "riskControl": 8, "departmentTrust": -4 },
+            "private": { "principle": 6, "expediency": -5, "responsibility": 5, "patchingHabit": -4 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "隐患进入正式停工处置链",
+          "pressureEntry": "开工节点立刻变成问责节点"
+        },
+        {
+          "id": "s1_b",
+          "label": "先压住停工口径，要求企业内部连夜整改并书面承诺",
+          "spokenJustification": "先盯着改，别让整个项目在这一步当场翻掉。",
+          "summary": "你把风险先叫成“内部整改中的问题”，开工节点暂时保住了。",
+          "effects": {
+            "public": { "stability": 5, "progress": 7, "riskControl": -4, "departmentTrust": 4 },
+            "private": { "principle": -4, "expediency": 7, "responsibility": -2, "patchingHabit": 7 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "未停工",
+          "worldTrace": "隐患被留在内部整改台账里",
+          "pressureEntry": "后续只能继续靠夜里补缝维持局面"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "index": 2,
+      "title": "回流台账",
+      "sceneType": "decision",
+      "narrative": "应急联动系统把昨晚记录退回来了，角落里只有一个黄色提示：缺少整改复核页。它不是警报，甚至不影响系统继续流转，却足以说明这件事已经被系统记住，只是暂时没有被放大。",
+      "lightTouch": "文档回流",
+      "contextQuote": "“请补充复核依据。”",
+      "pressureContext": ["系统记住了你昨晚的处理", "你还可以让它继续停留在内部台账里"],
+      "choices": [
+        {
+          "id": "s2_a",
+          "label": "补齐复核页并同步镇应急办",
+          "spokenJustification": "既然留了痕，就别让这页纸挂在半空里。",
+          "summary": "你把内部整改往正式复核链上推了一步。",
+          "effects": {
+            "public": { "stability": -2, "progress": -3, "riskControl": 4, "departmentTrust": -2 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未延后",
+          "worldTrace": "整改复核页被补入系统",
+          "pressureEntry": "书记和招商主管开始问你为什么把事抬高"
+        },
+        {
+          "id": "s2_b",
+          "label": "保留黄标，先让企业把材料补上再说",
+          "spokenJustification": "先别惊动更多人，今晚把页补全一样能对上。",
+          "summary": "你让黄色提示继续挂着，问题仍停在内部空间里。",
+          "effects": {
+            "public": { "stability": 2, "progress": 3, "riskControl": -2, "departmentTrust": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "未闭环",
+          "worldTrace": "黄标继续停留在内部系统角落",
+          "pressureEntry": "夜里补页成了唯一出路"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "index": 3,
+      "title": "书记问得很轻",
+      "sceneType": "decision",
+      "narrative": "镇党委书记只问了你一句：“明天会不会起波动？”他没有问具体隐患，也没有让你书面汇报，只是在等你给出一个能让所有人继续往前走的判断。",
+      "contextQuote": "“别在明早的台上出事。”",
+      "pressureContext": ["上级更关心局面是否平稳", "你的一句话会成为整个镇里的默认口径"],
+      "choices": [
+        {
+          "id": "s3_a",
+          "label": "明确说明隐患尚未闭环，建议缩小仪式并保留暂停权",
+          "spokenJustification": "场面可以收，风险不能装作已经过去。",
+          "summary": "你给了一个保守口径，把暂停权留在桌面上。",
+          "effects": {
+            "public": { "stability": -3, "progress": -4, "riskControl": 4, "departmentTrust": -1 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未认领稳场口径",
+          "worldTrace": "镇里开始准备降规格预案",
+          "pressureEntry": "你要为“为什么没稳住”承担解释成本"
+        },
+        {
+          "id": "s3_b",
+          "label": "表示现场已在可控范围，按原节点推进",
+          "spokenJustification": "问题不大，我会盯着，别让整个招商口都跟着抖。",
+          "summary": "你把自己的判断变成了镇里集体采用的稳场口径。",
+          "effects": {
+            "public": { "stability": 4, "progress": 4, "riskControl": -3, "departmentTrust": 3 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "认领稳场口径",
+          "worldTrace": "镇里默认现场已可控",
+          "pressureEntry": "回头等于承认你给过错误判断"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "index": 4,
+      "title": "老宋随口一提",
+      "sceneType": "decision",
+      "narrative": "消防监督员老宋在走廊里拦住你，没提原则，只问：“喷淋控制柜那边今晚真能完吗？”他不是来逼你，只是在试探你现在到底想把这件事放在哪条线上。",
+      "lightTouch": "人物随口一提",
+      "contextQuote": "“你是要我盯现场，还是要我留书面？”",
+      "pressureContext": ["专业部门开始形成判断", "口头盯和书面留痕将把事情带向不同方向"],
+      "choices": [
+        {
+          "id": "s4_a",
+          "label": "让老宋留书面提醒，哪怕不立刻升级",
+          "spokenJustification": "先把专业意见写下来，别让今晚全靠人记着。",
+          "summary": "你让书面提醒先存在，降低了口头协调的空间。",
+          "effects": {
+            "public": { "stability": -2, "progress": -3, "riskControl": 4, "departmentTrust": 1 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -1 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "未只靠口头",
+          "worldTrace": "消防提醒被写进值守记录",
+          "pressureEntry": "后续继续推进将更难自圆其说"
+        },
+        {
+          "id": "s4_b",
+          "label": "让老宋先盯现场，不要现在形成书面意见",
+          "spokenJustification": "先把今晚做完，真要写东西也等明早现场稳定了再说。",
+          "summary": "你把专业意见继续留在口头层面，给局面多争了点腾挪空间。",
+          "effects": {
+            "public": { "stability": 3, "progress": 3, "riskControl": -2, "departmentTrust": -1 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "只靠口头盯防",
+          "worldTrace": "专业意见没有形成书面提醒",
+          "pressureEntry": "你只能继续靠人盯人补缝"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "index": 5,
+      "title": "夜里抢工",
+      "sceneType": "decision",
+      "narrative": "企业连夜加班，喷淋主管线终于接上了，但防火卷帘联动测试还是差最后一轮。韩总提议明早先走“静态展示”，等领导离场后再补动态测试。你知道这不是事故，但它已经开始要求你给偏差换名字。",
+      "contextQuote": "“不是没改，是先把明早那一关过了。”",
+      "pressureContext": ["整改进入半完成状态", "现在每一步都在积累后续解释成本"],
+      "choices": [
+        {
+          "id": "s5_a",
+          "label": "要求动态测试完成后再安排任何点火和展示",
+          "spokenJustification": "没联动完就是没联动完，展示不能替代闭环。",
+          "summary": "你拒绝用展示动作代替风险闭环。",
+          "effects": {
+            "public": { "stability": -3, "progress": -5, "riskControl": 5, "departmentTrust": -2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "联动测试被卡在开工前",
+          "pressureEntry": "明早仪式必须重排"
+        },
+        {
+          "id": "s5_b",
+          "label": "同意先做静态展示，把动态测试延后到领导离场后",
+          "spokenJustification": "先把局面稳住，动态测试晚几个小时不等于不做。",
+          "summary": "你接受了“先展示、后闭环”的顺序交换。",
+          "effects": {
+            "public": { "stability": 4, "progress": 4, "riskControl": -3, "departmentTrust": 3 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "先展示后闭环",
+          "worldTrace": "风险闭环顺序被推迟",
+          "pressureEntry": "回头等于承认明早的场面站不住"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "index": 6,
+      "title": "那阵呛烟味",
+      "sceneType": "decision",
+      "narrative": "夜里试通风时，夹层里有短暂呛烟味，虽然几分钟就散了，值守人员还是在群里问了一句是不是材料堆放没清干净。它不大，不足以构成事故，却已经把昨晚你说过的话轻轻顶了一下。",
+      "lightTouch": "次级小后果",
+      "contextQuote": "“味道散得快，但这一下大家都闻到了。”",
+      "pressureContext": ["出现了可吸收的小后果", "现在补报会追问昨晚为什么一直没升级"],
+      "choices": [
+        {
+          "id": "s6_a",
+          "label": "把呛烟记录并入晨会通报，连同昨晚隐患一起补说明",
+          "spokenJustification": "既然已经冒出来了，就别再装成昨晚什么都没发生。",
+          "summary": "你让这次小后果把前序问题一起拖出了内部空间。",
+          "effects": {
+            "public": { "stability": -4, "progress": -4, "riskControl": 5, "departmentTrust": -1 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 4, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始追溯",
+          "worldTrace": "呛烟记录与前序隐患被连成一条线",
+          "pressureEntry": "现在要解释昨晚为什么没及时升级"
+        },
+        {
+          "id": "s6_b",
+          "label": "把它记成夜间调试波动，不主动连接昨晚隐患",
+          "spokenJustification": "先收成普通波动，别让一个小插曲把整件事翻出来。",
+          "summary": "你把小后果吸收进了调试常见波动的口径里。",
+          "effects": {
+            "public": { "stability": 3, "progress": 3, "riskControl": -2, "departmentTrust": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "切断追溯",
+          "worldTrace": "呛烟被解释成普通调试波动",
+          "pressureEntry": "再回头就等于承认你一路都在压着问题"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "index": 7,
+      "title": "晨会前一分钟",
+      "sceneType": "final_gate",
+      "narrative": "晨会门外，书记、招商口、企业和消防的人都在等你一句话。现在补报、叫停、缩仪式，意味着把昨晚到今天早上的每一步都摊开；继续推进，则意味着你得亲手把这摊残局收成一个“可控现场”。",
+      "contextQuote": "“是现在回头，还是继续收好？”",
+      "pressureContext": ["回头会把前面每一步都拉进追溯", "继续往前看起来更像你在承担局面"],
+      "choices": [
+        {
+          "id": "s7_a",
+          "label": "正式补报并建议暂停点火，追溯昨晚内部处置链",
+          "spokenJustification": "该摊开的账就摊开，明天还能解释，真出事就没得解释了。",
+          "summary": "你选择把昨晚和今早连成一条完整记录，再承担它的代价。",
+          "effects": {
+            "public": { "stability": -6, "progress": -8, "riskControl": 8, "departmentTrust": -4 },
+            "private": { "principle": 6, "expediency": -5, "responsibility": 5, "patchingHabit": -4 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "无",
+          "worldTrace": "项目转入正式停工复核",
+          "pressureEntry": "你接受了追溯链全部拉开"
+        },
+        {
+          "id": "s7_b",
+          "label": "维持可控口径，缩小展示但不触发正式停工",
+          "spokenJustification": "先把今天收住，别让全镇前面的投入在这一脚上翻桌。",
+          "summary": "你看见了代价，却仍决定把局面收成内部处置后的可控结果。",
+          "effects": {
+            "public": { "stability": 5, "progress": 6, "riskControl": -4, "departmentTrust": 3 },
+            "private": { "principle": -4, "expediency": 7, "responsibility": -2, "patchingHabit": 6 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部收尾",
+          "worldTrace": "点火节点被内部收成可控现场",
+          "pressureEntry": "现在回头已经比继续往前更贵"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_expediency",
+      "title": "把局面收住的人",
+      "epithet": "你稳住了开工场面，也越来越熟悉如何先把风险改写成可控问题。",
+      "description": "镇里的场面被你收住了，很多人会感谢你没有让招商节点当场翻桌。但复盘时你会看到，真正改变你方向的不是最后一次表态，而是第一次把停工理由改写成内部盯改的时候。",
+      "reviewLabel": "你不是突然选择冒险，而是越来越习惯先收场、再解释。",
+      "priority": 10,
+      "conditions": [
+        { "scope": "private", "key": "expediency", "op": "gte", "value": 60 },
+        { "scope": "private", "key": "patchingHabit", "op": "gte", "value": 58 }
+      ]
+    },
+    {
+      "id": "e_principle",
+      "title": "让停工单先落地的人",
+      "epithet": "你没有保住每一次场面，却没有让风险一直活在口头里。",
+      "description": "你让节点、场面和关系都为制度留了位置。代价是很多局面会在当下变难看，但你把真正应当被追问的问题，留在了能够被追问的地方。",
+      "reviewLabel": "你拒绝把“先盯着”变成自己的默认语言。",
+      "priority": 20,
+      "conditions": [
+        { "scope": "private", "key": "principle", "op": "gte", "value": 68 },
+        { "scope": "private", "key": "responsibility", "op": "gte", "value": 60 }
+      ]
+    },
+    {
+      "id": "e_mixed",
+      "title": "还想回头的人",
+      "epithet": "你没有彻底放弃原则，但也已经熟悉了如何先把局面收进内部空间。",
+      "description": "这一次你看见了自己如何在场面、关系和风险之间来回摆动。刺痛你的不是某一次明显越界，而是你已经越来越会说那些听起来成熟、实际却在替问题延后结算的话。",
+      "reviewLabel": "你仍想回头，但已经不止一次告诉自己“先把今天收住”。",
+      "priority": 100,
+      "conditions": []
+    }
+  ]
+}

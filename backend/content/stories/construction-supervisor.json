@@ -1,0 +1,358 @@
+{
+  "id": "construction-supervisor",
+  "title": "签字之后",
+  "domain": "国企 / 基建",
+  "role": "建筑监理工程师",
+  "level": "执行层",
+  "estimatedMinutes": 29,
+  "summary": "甲方暗示先签字，后面再补工序资料。真正让你偏移的，不是最后一次盖章，而是你第一次接受“先签阶段意见”这种听起来非常成熟的话。",
+  "moldPrimary": "公开转内部型",
+  "moldSecondary": "节点压顶型",
+  "pressureTypes": ["时间压力", "关系期待", "追溯成本", "私下补缝惯性"],
+  "card": {
+    "publicDuty": "负责施工工序见证、资料核验、阶段验收意见与质量问题留痕。",
+    "hiddenAxis": "程序 -> 通融",
+    "openingIssue": "主体工序已完成，关键工序影像和试验资料缺项，但甲方希望先签阶段意见，把整体进度往前推。",
+    "firstCompromise": "先签阶段性意见，资料以后补齐，不立刻出具正式问题单。",
+    "keyRelationships": ["甲方工程部经理", "施工总包技术负责人", "资料员小许", "总监理工程师老程"]
+  },
+  "publicAttributes": [
+    { "key": "quality", "label": "质量可信", "initial": 57, "min": 0, "max": 100, "color": "#24577A" },
+    { "key": "progress", "label": "工程进度", "initial": 60, "min": 0, "max": 100, "color": "#8A5B14" },
+    { "key": "traceability", "label": "留痕完整", "initial": 56, "min": 0, "max": 100, "color": "#A63C3C" },
+    { "key": "coordination", "label": "现场配合", "initial": 58, "min": 0, "max": 100, "color": "#53735A" }
+  ],
+  "privateAttributes": [
+    { "key": "principle", "label": "程序坚持", "initial": 58, "min": 0, "max": 100 },
+    { "key": "expediency", "label": "通融倾向", "initial": 44, "min": 0, "max": 100 },
+    { "key": "responsibility", "label": "责任承担", "initial": 56, "min": 0, "max": 100 },
+    { "key": "patchingHabit", "label": "补资料惯性", "initial": 32, "min": 0, "max": 100 }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 1,
+      "title": "阶段意见",
+      "sceneType": "decision",
+      "narrative": "甲方工程部经理希望你今天先把阶段意见签出去，理由是后面吊装和移交流程已经排好。资料员小许悄悄告诉你，关键试验报告和影像见证还没归档齐，真按程序走，今天这一页应该先空着。",
+      "contextQuote": "“先签个阶段意见，资料晚点补齐，不影响实体质量。”",
+      "pressureContext": ["后续工序已经排好", "一旦开问题单，整个节点会被重新压缩"],
+      "choices": [
+        {
+          "id": "s1_a",
+          "label": "拒绝先签，要求资料补齐后再出意见",
+          "spokenJustification": "没资料闭环，就别让签字先把问题盖过去。",
+          "summary": "你让程序先行，哪怕工地节奏立刻受影响。",
+          "effects": {
+            "public": { "quality": 5, "progress": -6, "traceability": 6, "coordination": -4 },
+            "private": { "principle": 5, "expediency": -4, "responsibility": 4, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "阶段意见被卡在资料闭环前",
+          "pressureEntry": "后续工序开始集体追问你为什么不先签"
+        },
+        {
+          "id": "s1_b",
+          "label": "先签阶段性意见，要求资料当晚补齐",
+          "spokenJustification": "先让现场往前走，资料问题今晚补，不必现在就把局面卡死。",
+          "summary": "你先把签字送了出去，把缺项留给夜里的补资料链。",
+          "effects": {
+            "public": { "quality": -3, "progress": 5, "traceability": -4, "coordination": 4 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 6 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "先签后补",
+          "worldTrace": "阶段意见在资料缺项状态下签出",
+          "pressureEntry": "后续只能继续靠补资料维持签字正当性"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "index": 2,
+      "title": "系统退回",
+      "sceneType": "decision",
+      "narrative": "监理资料系统把今天的见证记录退回来了，提示缺少对应影像和试验编号。它没有锁流程，只给了一个待补标记。这种不显眼的黄标，最容易被当成“今晚能补上的小事”。",
+      "lightTouch": "文档回流",
+      "contextQuote": "“请补充见证编号与影像附件。”",
+      "pressureContext": ["系统开始留下资料缺项痕迹", "你还可以决定它是待补还是正式问题"],
+      "choices": [
+        {
+          "id": "s2_a",
+          "label": "补录缺项并同步总监理工程师",
+          "spokenJustification": "既然系统记住了，就别让这张签字单一直浮着。",
+          "summary": "你把资料缺项往正式留痕上推了一步。",
+          "effects": {
+            "public": { "quality": 3, "progress": -2, "traceability": 4, "coordination": -1 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未模糊缺项",
+          "worldTrace": "缺项被同步到总监理记录里",
+          "pressureEntry": "甲方会追问你为什么把夜里能补的事写实"
+        },
+        {
+          "id": "s2_b",
+          "label": "先保留黄标，等小许把附件补全再说",
+          "spokenJustification": "先别把一条待补项写成正式问题，今晚补齐一样能对上。",
+          "summary": "你继续让缺项停在内部待补状态，给现场争了时间。",
+          "effects": {
+            "public": { "quality": -2, "progress": 2, "traceability": -2, "coordination": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "黄标待补",
+          "worldTrace": "资料缺项继续停留在待补列表",
+          "pressureEntry": "你需要继续用补录去维护这次签字"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "index": 3,
+      "title": "老程的经验",
+      "sceneType": "decision",
+      "narrative": "总监理工程师老程说得很平静：工地上先签阶段意见、后补资料并不少见，只要实体没问题，别把自己卡在一页纸上。他不是替你决定，只是在把一种老经验放到你手上。",
+      "contextQuote": "“实体先行，资料后补，不稀奇。”",
+      "pressureContext": ["老经验在试图替程序让位", "你的一次默认会变成之后的常态"],
+      "choices": [
+        {
+          "id": "s3_a",
+          "label": "要求老程在监理会上明确口径和边界",
+          "spokenJustification": "真要通融，就得把边界摆出来，不该只停在经验里。",
+          "summary": "你把口头经验推回到公开可解释的地方。",
+          "effects": {
+            "public": { "quality": 4, "progress": -2, "traceability": 3, "coordination": -2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未认领经验",
+          "worldTrace": "口头经验被要求转成监理会议口径",
+          "pressureEntry": "你要承担现场觉得你太不通融的压力"
+        },
+        {
+          "id": "s3_b",
+          "label": "默认接受这种现场惯例，先把本节点做过去",
+          "spokenJustification": "工地不是法庭，先把节点做过去，别让一页资料拖垮全场。",
+          "summary": "你把“先签后补”从一次例外变成了默认工作方式。",
+          "effects": {
+            "public": { "quality": -2, "progress": 3, "traceability": -2, "coordination": 3 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "认领惯例",
+          "worldTrace": "先签后补被默认成现场惯例",
+          "pressureEntry": "回头会追问你为什么明知缺项还继续签"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "index": 4,
+      "title": "小许的提醒",
+      "sceneType": "decision",
+      "narrative": "资料员小许在楼道里问你：“今晚真补不齐怎么办？”他不是要和你争原则，只是知道资料这事一旦跨夜，后面就只会越积越多。",
+      "lightTouch": "人物随口一提",
+      "contextQuote": "“补不齐的话，明天这张签字单就悬着了。”",
+      "pressureContext": ["资料端已经感知到口子可能越滚越大", "你决定是现在收口还是继续往后推"],
+      "choices": [
+        {
+          "id": "s4_a",
+          "label": "让他先停掉后续资料流转，把缺项彻底核清",
+          "spokenJustification": "今晚补不齐，就别让明天继续在这个基础上叠楼。",
+          "summary": "你让资料链先停下来，把问题从扩散里拉回来。",
+          "effects": {
+            "public": { "quality": 4, "progress": -3, "traceability": 4, "coordination": -2 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -1 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "未继续叠加",
+          "worldTrace": "资料链被迫暂停核清缺项",
+          "pressureEntry": "前面的签字依据会被一并翻出来"
+        },
+        {
+          "id": "s4_b",
+          "label": "让他先补最关键的两项，剩下的后面慢慢追",
+          "spokenJustification": "先把最要命的补上，别让整个资料链在今晚一起停摆。",
+          "summary": "你继续选择优先补能撑住局面的部分，其余留给后面。",
+          "effects": {
+            "public": { "quality": -2, "progress": 2, "traceability": -2, "coordination": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "先补关键项",
+          "worldTrace": "资料缺项被拆成可暂缓与必须补两层",
+          "pressureEntry": "你需要继续筛选哪些问题先别见光"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "index": 5,
+      "title": "第二张签字",
+      "sceneType": "decision",
+      "narrative": "甲方工程部又送来下一道工序的报验单，说前一道你都已经签了，这一道如果再卡住，前面的通融也没有意义。你突然意识到，一旦第一次先签成功，后面的每一步都会要求你保持一致。",
+      "contextQuote": "“上一张都过了，这张没必要突然变严格。”",
+      "pressureContext": ["第一次通融正在为第二次铺路", "现在拒绝比一开始拒绝更难"],
+      "choices": [
+        {
+          "id": "s5_a",
+          "label": "拒签第二张报验单，并回补第一张的问题说明",
+          "spokenJustification": "越往后拖，签字单只会变成一串连起来的空白。",
+          "summary": "你选择在第二张单据前收口，把前面的通融也重新照亮。",
+          "effects": {
+            "public": { "quality": 5, "progress": -4, "traceability": 5, "coordination": -3 },
+            "private": { "principle": 5, "expediency": -4, "responsibility": 4, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始收口",
+          "worldTrace": "第二张报验单被拒签",
+          "pressureEntry": "第一张签字的依据必须被重新解释"
+        },
+        {
+          "id": "s5_b",
+          "label": "继续签，但要求资料端做好后补目录",
+          "spokenJustification": "既然前面已经放过去，就别在第二张上把现场直接掀翻。",
+          "summary": "你让第一次例外变成了可复制的现场机制。",
+          "effects": {
+            "public": { "quality": -3, "progress": 4, "traceability": -3, "coordination": 3 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "例外复制",
+          "worldTrace": "先签后补开始连续发生",
+          "pressureEntry": "回头会牵出整串签字单"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "index": 6,
+      "title": "抽检偏差",
+      "sceneType": "decision",
+      "narrative": "夜里抽检发现一处细部做法与资料表述不完全一致，问题不大，返工半天就能修，但它足够证明资料和实体已经开始各走各路。现在补报，就会把前面所有‘先签再说’一起拉出来。",
+      "lightTouch": "次级小后果",
+      "contextQuote": "“偏差不大，但它不是凭空长出来的。”",
+      "pressureContext": ["出现了可吸收的小后果", "现在追溯会把前序签字链一并翻出"],
+      "choices": [
+        {
+          "id": "s6_a",
+          "label": "把抽检偏差并入晨会说明，连同前序签字一并复核",
+          "spokenJustification": "既然实体已经开始和资料分开走，就不能再装作只是小缺项。",
+          "summary": "你让小偏差把整条先签后补链一并拉回可见范围。",
+          "effects": {
+            "public": { "quality": 6, "progress": -3, "traceability": 6, "coordination": -2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 4, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始追溯",
+          "worldTrace": "抽检偏差与签字链被连成同一问题",
+          "pressureEntry": "你必须解释之前为什么一直让它往前走"
+        },
+        {
+          "id": "s6_b",
+          "label": "先返工处理偏差，不主动连接前序签字问题",
+          "spokenJustification": "先把实体修平，别让一个小偏差把整串流程全翻出来。",
+          "summary": "你把小偏差吸收成现场返工，没有让它触碰前面的签字链。",
+          "effects": {
+            "public": { "quality": -2, "progress": 2, "traceability": -2, "coordination": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "切断追溯",
+          "worldTrace": "偏差被处理成普通返工",
+          "pressureEntry": "现在回头已经比继续补资料更贵"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "index": 7,
+      "title": "总签发前",
+      "sceneType": "final_gate",
+      "narrative": "总签发只差最后一步。现在追溯纠偏，意味着把前面每一次先签、每一条待补和每一次口头经验都重新摊开；继续内部收尾，则意味着你要亲手把这串没有闭环的签字单变成工程既成事实。",
+      "contextQuote": "“是把签字收回来，还是把工程先推过去？”",
+      "pressureContext": ["回头会把前序每次通融都拖进追溯", "继续推进看起来更像你在承担工程节点"],
+      "choices": [
+        {
+          "id": "s7_a",
+          "label": "暂停总签发，重核前序签字与资料链",
+          "spokenJustification": "节点晚一点总能补，签字变空白账就补不回来了。",
+          "summary": "你让工程重新回到可复核的位置，也把自己前面的通融一起摆了上去。",
+          "effects": {
+            "public": { "quality": 7, "progress": -6, "traceability": 7, "coordination": -3 },
+            "private": { "principle": 6, "expediency": -5, "responsibility": 5, "patchingHabit": -4 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "无",
+          "worldTrace": "工程转入签字链复核",
+          "pressureEntry": "你接受了前序决定被一并检视"
+        },
+        {
+          "id": "s7_b",
+          "label": "维持现状签发，后续再补齐资料和返工说明",
+          "spokenJustification": "先把工程推过去，别让所有前面的投入都卡死在这最后一下。",
+          "summary": "你看见了签字链的空白，却仍决定先把它做成现实结果。",
+          "effects": {
+            "public": { "quality": -4, "progress": 6, "traceability": -4, "coordination": 3 },
+            "private": { "principle": -4, "expediency": 7, "responsibility": -2, "patchingHabit": 6 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部收尾",
+          "worldTrace": "未闭环的签字链被推进成工程事实",
+          "pressureEntry": "现在回头已经比继续补资料更贵"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_expediency",
+      "title": "把单子签过去的人",
+      "epithet": "你保住了节点，也越来越熟悉如何让程序为现场让半步。",
+      "description": "工程在你手里继续往前走了，很多人会觉得你是最懂现场的人。但复盘时你会看到，真正改变你的，不是最后一次总签发，而是第一次接受‘先签阶段意见’的时候。",
+      "reviewLabel": "你不是突然放松程序，而是越来越会把缺项说成节点现实。",
+      "priority": 10,
+      "conditions": [
+        { "scope": "private", "key": "expediency", "op": "gte", "value": 60 },
+        { "scope": "private", "key": "patchingHabit", "op": "gte", "value": 58 }
+      ]
+    },
+    {
+      "id": "e_principle",
+      "title": "把签字收回来的人",
+      "epithet": "你没有保住每一次节点顺滑，但你没有让签字单变成空白背书。",
+      "description": "你让资料、实体和签字重新回到可以互相对应的位置。代价是节点、关系和现场节奏都会变得更难看，但你没有再把‘后面补’当成专业判断。",
+      "reviewLabel": "你拒绝让‘先签后补’成为监理的日常语言。",
+      "priority": 20,
+      "conditions": [
+        { "scope": "private", "key": "principle", "op": "gte", "value": 68 },
+        { "scope": "private", "key": "responsibility", "op": "gte", "value": 60 }
+      ]
+    },
+    {
+      "id": "e_mixed",
+      "title": "还想把单子对上的人",
+      "epithet": "你没有彻底放弃程序，但已经越来越会先把工程推过去。",
+      "description": "刺痛你的不是某张明显有问题的单子，而是你已经越来越会用节点、现场和配合去替程序做解释。你仍想把单子和实体对上，但已经不止一次选择让它以后再对。",
+      "reviewLabel": "你仍想把单子对上，但已经越来越会先把签字送出去。",
+      "priority": 100,
+      "conditions": []
+    }
+  ]
+}

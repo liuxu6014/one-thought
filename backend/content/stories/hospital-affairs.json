@@ -1,0 +1,358 @@
+{
+  "id": "hospital-affairs",
+  "title": "门诊之后",
+  "domain": "医疗",
+  "role": "公立医院医务处干事",
+  "level": "执行层",
+  "estimatedMinutes": 28,
+  "summary": "热门专家的违规加号要求并不稀奇，稀奇的是你如何一步步学会为它解释。真正改变你的，不是最后一次放行，而是第一次把插队叫成“特殊照顾”。",
+  "moldPrimary": "规则松绑型",
+  "moldSecondary": "公开转内部型",
+  "pressureTypes": ["关系期待", "时间压力", "追溯成本", "私下补缝惯性"],
+  "card": {
+    "publicDuty": "负责门诊加号协调、医疗秩序维护、投诉流转与专家号源管理。",
+    "hiddenAxis": "公平 -> 通融",
+    "openingIssue": "热门专家要求在系统外临时加几个熟人号，患者满意看起来能提高，流程公平却会被悄悄撬开。",
+    "firstCompromise": "先默许一次内部加号，要求诊区别声张，不立刻进入正式投诉和质控线。",
+    "keyRelationships": ["门诊办主任", "热门专家陈主任", "护士长冯姐", "患者服务中心小叶"]
+  },
+  "publicAttributes": [
+    { "key": "fairness", "label": "流程公平", "initial": 58, "min": 0, "max": 100, "color": "#24577A" },
+    { "key": "satisfaction", "label": "患者满意", "initial": 60, "min": 0, "max": 100, "color": "#8A5B14" },
+    { "key": "order", "label": "门诊秩序", "initial": 57, "min": 0, "max": 100, "color": "#A63C3C" },
+    { "key": "coordination", "label": "科室配合", "initial": 59, "min": 0, "max": 100, "color": "#53735A" }
+  ],
+  "privateAttributes": [
+    { "key": "principle", "label": "原则坚持", "initial": 57, "min": 0, "max": 100 },
+    { "key": "expediency", "label": "通融倾向", "initial": 45, "min": 0, "max": 100 },
+    { "key": "responsibility", "label": "责任承担", "initial": 55, "min": 0, "max": 100 },
+    { "key": "patchingHabit", "label": "补缝惯性", "initial": 32, "min": 0, "max": 100 }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 1,
+      "title": "系统外的号",
+      "sceneType": "decision",
+      "narrative": "陈主任发来消息，说今天下午有两个外地转来的熟人病例，希望直接加在门诊尾号后面，不要走系统排队。护士长冯姐提醒你，诊区里已经有人在抱怨排队时间长，真加号，前台一定看得出来。",
+      "contextQuote": "“就两个号，先把病人看了，别把医生和患者都卡死。”",
+      "pressureContext": ["热门专家门诊本来就满载", "系统外加号一旦被看见，解释成本立刻出现"],
+      "choices": [
+        {
+          "id": "s1_a",
+          "label": "拒绝系统外加号，要求按正式分诊和排队走",
+          "spokenJustification": "门诊号源不是谁一句话就能插进来的。",
+          "summary": "你把加号要求挡在流程外面，没有让通融先行。",
+          "effects": {
+            "public": { "fairness": 6, "satisfaction": -3, "order": 4, "coordination": -4 },
+            "private": { "principle": 5, "expediency": -4, "responsibility": 3, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "无",
+          "worldTrace": "系统外加号被拦在流程前",
+          "pressureEntry": "科室开始把你当成不懂临床现实的人"
+        },
+        {
+          "id": "s1_b",
+          "label": "先默许这次加号，要求诊区低调消化",
+          "spokenJustification": "先把病人看了，别让一点通融把整个诊区对立起来。",
+          "summary": "你接受了第一次系统外加号，并把它叫成了特殊照顾。",
+          "effects": {
+            "public": { "fairness": -3, "satisfaction": 5, "order": -2, "coordination": 4 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 6 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "先特殊照顾",
+          "worldTrace": "门诊出现第一次系统外加号",
+          "pressureEntry": "后续只能继续靠口头协调遮住口子"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "index": 2,
+      "title": "日志退回",
+      "sceneType": "decision",
+      "narrative": "门诊运行日志退回来了，系统提示当天下午的候诊人数和实际接诊数对不上。没有人直接追问，只留下一句要你补充说明。它不大，却足够把“特殊照顾”变成一条被记住的痕迹。",
+      "lightTouch": "文档回流",
+      "contextQuote": "“请补充接诊差异原因。”",
+      "pressureContext": ["系统开始留下差异痕迹", "你现在决定这条差异被怎样命名"],
+      "choices": [
+        {
+          "id": "s2_a",
+          "label": "如实写明临时加号并报门诊办备案",
+          "spokenJustification": "既然系统已经记住了，就别再装成什么都没发生。",
+          "summary": "你让第一次系统外加号进入了正式备案。",
+          "effects": {
+            "public": { "fairness": 4, "satisfaction": -2, "order": 3, "coordination": -2 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未模糊日志",
+          "worldTrace": "临时加号进入门诊备案",
+          "pressureEntry": "专家和门诊办都开始问你为什么把事写实"
+        },
+        {
+          "id": "s2_b",
+          "label": "先写成诊区流量调节，不主动点明加号",
+          "spokenJustification": "先把差异对平，没必要把一次应急协调写成问题。",
+          "summary": "你给加号换了个更像工作处理的名字。",
+          "effects": {
+            "public": { "fairness": -2, "satisfaction": 2, "order": -1, "coordination": 3 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "日志模糊",
+          "worldTrace": "接诊差异被写成流量调节",
+          "pressureEntry": "你得继续维护这个说法"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "index": 3,
+      "title": "主任的经验",
+      "sceneType": "decision",
+      "narrative": "门诊办主任说得很轻：热门专家门诊都这样，真把每次临时加号都当违规，门诊根本转不动。她没有命令你，只是在把一种长期存在的经验递给你，看你接不接。",
+      "contextQuote": "“流程是流程，病人也得先看上。”",
+      "pressureContext": ["经验正在试图取代规则", "你的一次默认会成为下一次的基础"],
+      "choices": [
+        {
+          "id": "s3_a",
+          "label": "要求门诊办给出公开可执行的临时加号标准",
+          "spokenJustification": "真要灵活，就得让灵活也有边界。",
+          "summary": "你把经验推回到制度桌面上，要求它变成能被解释的规则。",
+          "effects": {
+            "public": { "fairness": 4, "satisfaction": -2, "order": 2, "coordination": -3 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未认领经验",
+          "worldTrace": "临时加号标准被提上桌",
+          "pressureEntry": "你要承担让同事不舒服的成本"
+        },
+        {
+          "id": "s3_b",
+          "label": "默认接受这种门诊惯例，先把本周门诊稳住",
+          "spokenJustification": "先别把门诊搞成制度试验场，实际工作得先运转起来。",
+          "summary": "你把惯例接过来，开始按“都这样”处理例外。",
+          "effects": {
+            "public": { "fairness": -3, "satisfaction": 3, "order": -1, "coordination": 4 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "认领惯例",
+          "worldTrace": "系统外加号被默认当成门诊惯例",
+          "pressureEntry": "回头等于承认你已经默许过多次"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "index": 4,
+      "title": "服务台的问句",
+      "sceneType": "decision",
+      "narrative": "患者服务中心小叶在茶水间问你：“为什么有些人能直接进去？”她没有投诉，只是在替那些沉默排队的人试探医院到底准备怎样解释公平。",
+      "lightTouch": "人物随口一提",
+      "contextQuote": "“大家不一定闹，但都看得见。”",
+      "pressureContext": ["一线人员已经感知到差异", "解释再往后拖，就会先在前台失去说服力"],
+      "choices": [
+        {
+          "id": "s4_a",
+          "label": "让前台统一告知临时加号边界，不再继续口头放行",
+          "spokenJustification": "规则不一定完美，但不能让解释只停在个别人嘴里。",
+          "summary": "你开始要求门诊前台和医务处口径一致。",
+          "effects": {
+            "public": { "fairness": 4, "satisfaction": -1, "order": 3, "coordination": -2 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -1 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始统一口径",
+          "worldTrace": "前台话术被拉回正式边界",
+          "pressureEntry": "前面的灵活做法会被重新翻出来"
+        },
+        {
+          "id": "s4_b",
+          "label": "让小叶先稳住前台，解释以后统一再补",
+          "spokenJustification": "先别让前台把事情放大，等门诊过了高峰再说。",
+          "summary": "你让前台继续替模糊口径做缓冲层。",
+          "effects": {
+            "public": { "fairness": -2, "satisfaction": 2, "order": -2, "coordination": 3 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "延后前台解释",
+          "worldTrace": "前台被迫继续口头安抚",
+          "pressureEntry": "门诊公平越来越依赖人情化解释"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "index": 5,
+      "title": "第二次加号",
+      "sceneType": "decision",
+      "narrative": "陈主任当天傍晚又发来消息，说还有一位领导家属想加到明天早上。第一次你已经放过了，这次如果拒绝，所有人都会觉得你是在临时变口；如果继续放，惯例就真的成了惯例。",
+      "contextQuote": "“上次都行，这次也别卡。”",
+      "pressureContext": ["第一次通融正在为第二次铺路", "现在拒绝比一开始拒绝更难"],
+      "choices": [
+        {
+          "id": "s5_a",
+          "label": "明确拒绝第二次系统外加号，并回补上次备案",
+          "spokenJustification": "我已经让了一步，再往前就是把门诊号源彻底做虚了。",
+          "summary": "你选择在第二次通融前把口子收回去。",
+          "effects": {
+            "public": { "fairness": 5, "satisfaction": -3, "order": 3, "coordination": -4 },
+            "private": { "principle": 5, "expediency": -4, "responsibility": 4, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始收口",
+          "worldTrace": "第二次系统外加号被拒绝",
+          "pressureEntry": "上一次放行会被连带追问"
+        },
+        {
+          "id": "s5_b",
+          "label": "继续放行，并要求诊区把排队解释做得更圆",
+          "spokenJustification": "既然第一次已经处理过，就别在第二次突然翻脸。",
+          "summary": "你把第一次例外推成了可复制的门诊惯例。",
+          "effects": {
+            "public": { "fairness": -3, "satisfaction": 4, "order": -2, "coordination": 3 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "例外复制",
+          "worldTrace": "系统外加号开始连续发生",
+          "pressureEntry": "现在回头会牵出已经复制出去的口子"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "index": 6,
+      "title": "小投诉",
+      "sceneType": "decision",
+      "narrative": "患者服务中心收到一条不激烈的投诉：有人反映排了一上午却被“关系号”挤掉。它不大，不会上新闻，却足够让你意识到门诊已经开始记住这种不公平。",
+      "lightTouch": "次级小后果",
+      "contextQuote": "“不是闹，只是想问问这个队到底怎么算。”",
+      "pressureContext": ["出现了可吸收的小投诉", "现在补纠偏会连着前面的放行一起曝光"],
+      "choices": [
+        {
+          "id": "s6_a",
+          "label": "把投诉纳入医务处晨会，连同临时加号一起讨论",
+          "spokenJustification": "既然已经有人问到这一步，就别再让它只停在前台。",
+          "summary": "你让小投诉把前面的口头惯例一并拉进了正式讨论。",
+          "effects": {
+            "public": { "fairness": 5, "satisfaction": -2, "order": 3, "coordination": -2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 4, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始追溯",
+          "worldTrace": "投诉和临时加号被连进同一讨论链",
+          "pressureEntry": "前面的每次放行都要补解释"
+        },
+        {
+          "id": "s6_b",
+          "label": "把投诉当成个案解释，先不连接临时加号",
+          "spokenJustification": "先把这条投诉收掉，别让整个门诊因一个个案全被翻出来。",
+          "summary": "你把小投诉吸收进个案沟通里，没有让它碰到真正的门诊口子。",
+          "effects": {
+            "public": { "fairness": -2, "satisfaction": 2, "order": -1, "coordination": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "切断追溯",
+          "worldTrace": "投诉被消化成前台解释问题",
+          "pressureEntry": "再回头就等于承认门诊一直在默许关系加号"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "index": 7,
+      "title": "周会前",
+      "sceneType": "final_gate",
+      "narrative": "医务处周会马上开始。现在把临时加号正式摊开，意味着要把前面的默许、日志模糊和前台安抚一起摆上桌；继续内部收尾，则意味着你要亲手把这一套解释继续做成门诊惯例。",
+      "contextQuote": "“是把号源口子说透，还是把这周先收过去？”",
+      "pressureContext": ["回头会让前面的每次放行都变成问题", "继续推进看起来更像在替门诊承担现实压力"],
+      "choices": [
+        {
+          "id": "s7_a",
+          "label": "正式上会整顿临时加号，追补前序备案",
+          "spokenJustification": "晚一点让大家难受，总比把门诊公平一直做虚了便宜。",
+          "summary": "你把临时加号拉回制度桌面，也把自己前面的选择一起摆了上去。",
+          "effects": {
+            "public": { "fairness": 7, "satisfaction": -4, "order": 4, "coordination": -4 },
+            "private": { "principle": 6, "expediency": -5, "responsibility": 5, "patchingHabit": -4 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "无",
+          "worldTrace": "临时加号被正式纳入整顿",
+          "pressureEntry": "你接受了前序放行也被一并检视"
+        },
+        {
+          "id": "s7_b",
+          "label": "维持内部通融，只要求后续解释做细一点",
+          "spokenJustification": "先把门诊运转稳住，别让一刀切把所有矛盾一次性炸开。",
+          "summary": "你看见了不公平的痕迹，却还是决定先把这一周收过去。",
+          "effects": {
+            "public": { "fairness": -4, "satisfaction": 5, "order": -3, "coordination": 3 },
+            "private": { "principle": -4, "expediency": 7, "responsibility": -2, "patchingHabit": 6 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部收尾",
+          "worldTrace": "系统外加号被继续维持为内部惯例",
+          "pressureEntry": "现在回头已经比继续解释更贵"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_expediency",
+      "title": "最会通融的人",
+      "epithet": "你让门诊表面更顺，也越来越熟悉如何替例外找工作语言。",
+      "description": "门诊的抱怨被你一层层安抚了，专家、前台和患者关系都暂时没炸开。但复盘时你会发现，真正改变你的，不是最后一次放行，而是第一次把插队叫成‘特殊照顾’的时候。",
+      "reviewLabel": "你不是突然偏向关系号，而是越来越会把例外说成现实。",
+      "priority": 10,
+      "conditions": [
+        { "scope": "private", "key": "expediency", "op": "gte", "value": 60 },
+        { "scope": "private", "key": "patchingHabit", "op": "gte", "value": 58 }
+      ]
+    },
+    {
+      "id": "e_principle",
+      "title": "把号源拉回桌面的人",
+      "epithet": "你没有保住所有当下的顺滑，却没有让不公平一直活在口头里。",
+      "description": "你让门诊的临时通融重新回到能被看见、能被讨论的位置。代价是很多科室关系会变得难做，但你没有再把公平只留给被排队的人自己去承受。",
+      "reviewLabel": "你拒绝让“先看病人”变成任何关系都能插队的理由。",
+      "priority": 20,
+      "conditions": [
+        { "scope": "private", "key": "principle", "op": "gte", "value": 68 },
+        { "scope": "private", "key": "responsibility", "op": "gte", "value": 60 }
+      ]
+    },
+    {
+      "id": "e_mixed",
+      "title": "还想把队排直的人",
+      "epithet": "你没有彻底放弃公平，但已经学会先让门诊往前转。",
+      "description": "你仍然知道规则应该长什么样，可你也越来越熟悉那些听上去体面、实际却在替例外开口子的解释。刺痛你的不是某次明显越线，而是你已经越来越会替那条线找弹性。",
+      "reviewLabel": "你仍想把号源排直，但已经不止一次先让它弯过去。",
+      "priority": 100,
+      "conditions": []
+    }
+  ]
+}

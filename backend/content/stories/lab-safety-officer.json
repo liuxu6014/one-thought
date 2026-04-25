@@ -1,0 +1,358 @@
+{
+  "id": "lab-safety-officer",
+  "title": "你知道它还在",
+  "domain": "高校",
+  "role": "实验室安全员",
+  "level": "执行层",
+  "estimatedMinutes": 28,
+  "summary": "重点验收在即，老化设备和通风问题并没有真正消失，只是一次次被改写成“先内部整改”。真正刺痛你的，不是最后那次选择，而是你早已习惯把隐患留在内部空间里。",
+  "moldPrimary": "公开转内部型",
+  "moldSecondary": "节点压顶型",
+  "pressureTypes": ["时间压力", "关系期待", "追溯成本", "私下补缝惯性"],
+  "card": {
+    "publicDuty": "负责实验室日常安全巡查、隐患登记、验收前整改跟踪与学院联络。",
+    "hiddenAxis": "原则 -> 权宜",
+    "openingIssue": "重点实验室验收前夕，通风柜风速异常和气体报警器老化已多次提醒，但学院希望先完成现场整洁和展示动线。",
+    "firstCompromise": "先做内部整改，不立即登记正式隐患项。",
+    "keyRelationships": ["学院副书记", "实验室主任孙老师", "研究生骨干小周", "后勤维修师傅老鲁"]
+  },
+  "publicAttributes": [
+    { "key": "safety", "label": "安全余度", "initial": 56, "min": 0, "max": 100, "color": "#A63C3C" },
+    { "key": "readiness", "label": "验收准备", "initial": 60, "min": 0, "max": 100, "color": "#8A5B14" },
+    { "key": "traceability", "label": "留痕清晰", "initial": 55, "min": 0, "max": 100, "color": "#24577A" },
+    { "key": "coordination", "label": "协同配合", "initial": 58, "min": 0, "max": 100, "color": "#53735A" }
+  ],
+  "privateAttributes": [
+    { "key": "principle", "label": "原则坚持", "initial": 58, "min": 0, "max": 100 },
+    { "key": "expediency", "label": "权宜倾向", "initial": 43, "min": 0, "max": 100 },
+    { "key": "responsibility", "label": "责任承担", "initial": 56, "min": 0, "max": 100 },
+    { "key": "patchingHabit", "label": "补缝惯性", "initial": 33, "min": 0, "max": 100 }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 1,
+      "title": "验收前的风速",
+      "sceneType": "decision",
+      "narrative": "你巡查时发现两台通风柜风速还是没达标，气体报警器也有一次误报记录。实验室主任说只是老设备临时波动，今晚把玻璃门和展示板弄好，明天先把专家验收过了，整改后补。",
+      "contextQuote": "“先把验收走完，真正的整改我们不会不做。”",
+      "pressureContext": ["专家明天进场", "一旦正式登记隐患，验收节奏肯定被打断"],
+      "choices": [
+        {
+          "id": "s1_a",
+          "label": "登记正式隐患，建议暂缓该区域验收展示",
+          "spokenJustification": "展示可以少一块，隐患不能先躲过去。",
+          "summary": "你把异常正式写进隐患链，准备承受验收节奏变慢的代价。",
+          "effects": {
+            "public": { "safety": 7, "readiness": -6, "traceability": 6, "coordination": -4 },
+            "private": { "principle": 5, "expediency": -4, "responsibility": 4, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "异常进入正式隐患登记",
+          "pressureEntry": "验收准备被迫重排"
+        },
+        {
+          "id": "s1_b",
+          "label": "先做内部整改记录，暂不升格正式隐患",
+          "spokenJustification": "先把今晚盯住，别让一台老设备把整场验收全拖住。",
+          "summary": "你把异常先压在内部整改记录里，准备靠夜里补缝把局面稳住。",
+          "effects": {
+            "public": { "safety": -3, "readiness": 5, "traceability": -4, "coordination": 4 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 6 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "先内部整改",
+          "worldTrace": "异常停留在内部整改本里",
+          "pressureEntry": "后续只能继续靠夜里补记录维持"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "index": 2,
+      "title": "退回的整改单",
+      "sceneType": "decision",
+      "narrative": "安全管理系统把你的整改单退回来了，提示缺少复测数据。它没有报警，只是留下一个黄色待补标记。你知道这意味着系统已经记住了这个口子，只是还没把它升级成问题。",
+      "lightTouch": "文档回流",
+      "contextQuote": "“请补充复测数据。”",
+      "pressureContext": ["系统已经留下痕迹", "你还可以决定它是待补项还是正式问题"],
+      "choices": [
+        {
+          "id": "s2_a",
+          "label": "补做复测并同步学院安全专班",
+          "spokenJustification": "既然留了痕，就别让它一直挂在半空里。",
+          "summary": "你把内部整改往正式复测链上推了一步。",
+          "effects": {
+            "public": { "safety": 4, "readiness": -3, "traceability": 4, "coordination": -2 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未延后",
+          "worldTrace": "复测要求被拉进正式链条",
+          "pressureEntry": "学院开始问为什么把事抬高"
+        },
+        {
+          "id": "s2_b",
+          "label": "先保留黄标，等夜里维修后再补复测",
+          "spokenJustification": "先把设备调回来，没必要现在就惊动一圈人。",
+          "summary": "你让黄标继续停着，问题仍在内部空间里缓慢发酵。",
+          "effects": {
+            "public": { "safety": -2, "readiness": 3, "traceability": -2, "coordination": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "黄标待补",
+          "worldTrace": "黄色待补标记继续停留",
+          "pressureEntry": "你得继续用夜里整改去填这个洞"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "index": 3,
+      "title": "副书记的提醒",
+      "sceneType": "decision",
+      "narrative": "学院副书记告诉你，明天的验收不只是实验室的事，还关系到学院年度评估和后续平台申报。他没有直接让你压事，只是反复强调“不要在专家面前起波动”。",
+      "contextQuote": "“专家看到的是学院的整体状态。”",
+      "pressureContext": ["验收被绑定到了学院评级", "你的一句话会变成整个学院的默认口径"],
+      "choices": [
+        {
+          "id": "s3_a",
+          "label": "说明异常尚未闭环，建议缩小展示区域",
+          "spokenJustification": "整体状态可以收，安全口子不能假装已经没了。",
+          "summary": "你给学院留了一个保守口径，把风险继续放在桌面上。",
+          "effects": {
+            "public": { "safety": 4, "readiness": -3, "traceability": 3, "coordination": -2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未认领稳场口径",
+          "worldTrace": "学院开始准备缩区验收预案",
+          "pressureEntry": "你要承担影响整体评级的解释压力"
+        },
+        {
+          "id": "s3_b",
+          "label": "表示现场可控，按原路线推进验收",
+          "spokenJustification": "我会盯住现场，别让一个老化点位拖掉整个学院节奏。",
+          "summary": "你把自己的判断变成了学院默认的稳场口径。",
+          "effects": {
+            "public": { "safety": -3, "readiness": 4, "traceability": -2, "coordination": 3 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "认领稳场口径",
+          "worldTrace": "学院默认现场已可控",
+          "pressureEntry": "回头会追问你为什么当时说可控"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "index": 4,
+      "title": "小周问你一句",
+      "sceneType": "decision",
+      "narrative": "研究生骨干小周在撤展示样品时问你：“那台柜子明天还用吗？”他并不懂风速标准，只是知道你前几周一直在催这件事。那种轻轻的一问，让你意识到现场的人其实都知道它还在。",
+      "lightTouch": "人物随口一提",
+      "contextQuote": "“如果明天还用，我就让师弟别往那边放样品了。”",
+      "pressureContext": ["一线使用者已经察觉风险", "你要决定是否继续让他们配合沉默"],
+      "choices": [
+        {
+          "id": "s4_a",
+          "label": "让小周调整使用动线，并把这项风险写入现场提示",
+          "spokenJustification": "知道它在，就别让学生继续假装它不在。",
+          "summary": "你把一线感知转成了明确的现场边界。",
+          "effects": {
+            "public": { "safety": 4, "readiness": -2, "traceability": 3, "coordination": 1 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -1 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "未保持沉默",
+          "worldTrace": "风险点位被写进现场提示",
+          "pressureEntry": "继续推进验收将更难装作一切正常"
+        },
+        {
+          "id": "s4_b",
+          "label": "让他先别多说，明天按既定路线配合展示",
+          "spokenJustification": "先把验收走完，别让学生自己把事情放大。",
+          "summary": "你继续让一线使用者替整体局面做沉默配合。",
+          "effects": {
+            "public": { "safety": -2, "readiness": 2, "traceability": -2, "coordination": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "要求配合沉默",
+          "worldTrace": "一线使用者被纳入稳场口径",
+          "pressureEntry": "后续只能继续靠人盯人地压住异常"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "index": 5,
+      "title": "夜里的临时修",
+      "sceneType": "decision",
+      "narrative": "老鲁把通风柜重新调了一遍，风速看起来勉强过线，但报警器还没换新，只能先调高灵敏阈值，避免明天误报。你知道这不是解决问题，只是在换一种更像“可验收状态”的样子。",
+      "contextQuote": "“先让它别响，真换新得等下周配件。”",
+      "pressureContext": ["临时修能撑过明天", "真正的闭环仍然没有完成"],
+      "choices": [
+        {
+          "id": "s5_a",
+          "label": "不同意调高阈值，坚持保留原始报警设置",
+          "spokenJustification": "误报可以解释，阈值做假就不是误报了。",
+          "summary": "你拒绝用参数调整去伪装问题已经解决。",
+          "effects": {
+            "public": { "safety": 5, "readiness": -4, "traceability": 4, "coordination": -2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "报警阈值保持原状",
+          "pressureEntry": "明天现场一旦响起，整个验收都会停下来看"
+        },
+        {
+          "id": "s5_b",
+          "label": "同意先调高阈值，验收后再恢复和更换",
+          "spokenJustification": "先别让明天被误报打断，真正换新等验收后马上做。",
+          "summary": "你接受了用参数换取短暂平稳的做法。",
+          "effects": {
+            "public": { "safety": -3, "readiness": 4, "traceability": -3, "coordination": 3 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "参数补缝",
+          "worldTrace": "报警器阈值被临时上调",
+          "pressureEntry": "现在回头就等于承认你亲手把防线往后推了"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "index": 6,
+      "title": "短暂的异味",
+      "sceneType": "decision",
+      "narrative": "验收彩排时，试剂区出现了一阵很轻的异味，很快散掉，没有触发正式报警，却让在场的人都停了一下。它不足以炸锅，却足够让你知道，问题没有真正消失。",
+      "lightTouch": "次级小后果",
+      "contextQuote": "“味道不重，但大家都闻到了。”",
+      "pressureContext": ["出现可吸收的小后果", "现在补报会追问前面为什么一直按下不表"],
+      "choices": [
+        {
+          "id": "s6_a",
+          "label": "把异味情况记入验收前通报，连同前序异常一起说明",
+          "spokenJustification": "既然已经让所有人闻到了，就别再装成昨晚已经彻底修好。",
+          "summary": "你让这次小后果把整条隐患链一起拖进了可见范围。",
+          "effects": {
+            "public": { "safety": 5, "readiness": -3, "traceability": 5, "coordination": -2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 4, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始追溯",
+          "worldTrace": "异味与前序异常被连成一条记录",
+          "pressureEntry": "你现在要解释之前为什么一直说可控"
+        },
+        {
+          "id": "s6_b",
+          "label": "把它归为彩排中的短时波动，不主动连接前序异常",
+          "spokenJustification": "先把这阵波动收掉，别让一缕异味把整个验收翻出来。",
+          "summary": "你把小后果收进了“彩排波动”的说法里。",
+          "effects": {
+            "public": { "safety": -2, "readiness": 3, "traceability": -2, "coordination": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "切断追溯",
+          "worldTrace": "异味被解释成彩排波动",
+          "pressureEntry": "再回头已经比继续往前更难"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "index": 7,
+      "title": "验收前十分钟",
+      "sceneType": "final_gate",
+      "narrative": "专家车已经进校。现在暂停、补报、缩区，意味着把昨晚到今天的每一步都重新摊开；继续按当前路线推进，则意味着你得亲手把这条未闭环的风险收成一个“总体可控”的现场。",
+      "contextQuote": "“是现在回头，还是把今天先过了？”",
+      "pressureContext": ["回头会把前面的口头稳场一起拖出来", "继续推进看起来更像在替学院承担局面"],
+      "choices": [
+        {
+          "id": "s7_a",
+          "label": "正式补报并缩减验收区域，追溯前序内部处置",
+          "spokenJustification": "宁可让今天变难看，也别让隐患继续只活在内部空间里。",
+          "summary": "你选择让风险重新回到制度和记录里，再承担这条链的代价。",
+          "effects": {
+            "public": { "safety": 7, "readiness": -6, "traceability": 7, "coordination": -3 },
+            "private": { "principle": 6, "expediency": -5, "responsibility": 5, "patchingHabit": -4 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "无",
+          "worldTrace": "验收改为缩区并启动追溯说明",
+          "pressureEntry": "你接受了前序处理被一并检视"
+        },
+        {
+          "id": "s7_b",
+          "label": "维持当前路线推进验收，后续再内部补完闭环",
+          "spokenJustification": "先把今天收住，别让整个学院在这一脚上全被拖住。",
+          "summary": "你看见了风险还在，却仍决定先把验收做成既成事实。",
+          "effects": {
+            "public": { "safety": -4, "readiness": 5, "traceability": -4, "coordination": 3 },
+            "private": { "principle": -4, "expediency": 7, "responsibility": -2, "patchingHabit": 6 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部收尾",
+          "worldTrace": "未闭环的点位被一并带过验收",
+          "pressureEntry": "现在回头已经比继续解释更贵"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_expediency",
+      "title": "把验收带过去的人",
+      "epithet": "你稳住了场面，也越来越熟悉如何让风险先留在内部空间里。",
+      "description": "学院的验收终于没有在你手上炸开，很多人会感谢你稳住了这一关。但复盘时你会看到，真正改变你的，不是最后那次点头，而是第一次告诉自己‘先做内部整改’的时候。",
+      "reviewLabel": "你不是突然冒险，而是越来越习惯让隐患先别进正式流程。",
+      "priority": 10,
+      "conditions": [
+        { "scope": "private", "key": "expediency", "op": "gte", "value": 60 },
+        { "scope": "private", "key": "patchingHabit", "op": "gte", "value": 58 }
+      ]
+    },
+    {
+      "id": "e_principle",
+      "title": "把异常写下来的人",
+      "epithet": "你没有保住每一次场面，但没有让一线使用者继续替隐患沉默。",
+      "description": "你让设备老化、参数补缝和现场异味重新回到能够被看到的位置。代价是验收和评级都变得更难看，但你没有把‘先过了再说’变成自己的专业能力。",
+      "reviewLabel": "你拒绝让“明天先过”成为实验室安全的默认口径。",
+      "priority": 20,
+      "conditions": [
+        { "scope": "private", "key": "principle", "op": "gte", "value": 68 },
+        { "scope": "private", "key": "responsibility", "op": "gte", "value": 60 }
+      ]
+    },
+    {
+      "id": "e_mixed",
+      "title": "仍知道它还在的人",
+      "epithet": "你没有彻底放弃原则，但也越来越会替未闭环的风险找暂时理由。",
+      "description": "刺痛你的并不是某次明显违规，而是你已经越来越熟悉那些听起来成熟、实际却在把风险留给之后再算的话。你仍知道它还在，只是已经不止一次决定先让它别被看见。",
+      "reviewLabel": "你仍知道它还在，但已经越来越会说‘先别让它出现在明天’。",
+      "priority": 100,
+      "conditions": []
+    }
+  ]
+}

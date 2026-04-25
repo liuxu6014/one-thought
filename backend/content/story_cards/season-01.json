@@ -10,7 +10,7 @@
       "level": "执行层",
       "moldPrimary": "节点压顶型",
       "tagline": "保交楼节点将至，程序与交付只差一张签字单。",
-      "firstCompromise": "先按内部情况记录问题，暂不转正式隐患。",
+      "firstCompromise": "把问题先登记成内部情况，不触发正式隐患流程。",
       "endingLabel": "稳住节点的人",
       "estimatedMinutes": 30,
       "status": "playable",
@@ -24,7 +24,7 @@
       "level": "执行层",
       "moldPrimary": "公开转内部型",
       "tagline": "学生事件尚未定性，校庆开放日已经逼近。",
-      "firstCompromise": "先内部谈话和宿舍稳控，不立刻进入校级上报。",
+      "firstCompromise": "先做内部谈话和稳控，不把事情立刻抬到校级流程。",
       "endingLabel": "沉默的保护者",
       "estimatedMinutes": 28,
       "status": "playable",
@@ -38,7 +38,7 @@
       "level": "协调层",
       "moldPrimary": "节点压顶型",
       "tagline": "调试窗口只有一夜，偏差看起来仍能内部消化。",
-      "firstCompromise": "先走内部偏差说明，明早把资料补齐。",
+      "firstCompromise": "先走内部偏差说明，不触发正式偏差流程。",
       "endingLabel": "进度的代价",
       "estimatedMinutes": 30,
       "status": "playable",
@@ -51,12 +51,12 @@
       "role": "公立医院医务处干事",
       "level": "执行层",
       "moldPrimary": "规则松绑型",
-      "tagline": "热门专家的加号要求，正在把流程悄悄拧弯。",
-      "firstCompromise": "先默许一次特例加号，解释后补。",
+      "tagline": "热门专家的加号请求，正在把流程悄悄拨开。",
+      "firstCompromise": "先默许一次内部加号，要求诊区别声张，不立刻进入正式投诉和质控线。",
       "endingLabel": "你替谁开了门",
       "estimatedMinutes": 28,
-      "status": "planned",
-      "availableInMvp": false
+      "status": "playable",
+      "availableInMvp": true
     },
     {
       "id": "grassroots-judge",
@@ -93,12 +93,12 @@
       "role": "镇政府分管安全副镇长",
       "level": "管理层",
       "moldPrimary": "追溯锁死型",
-      "tagline": "停工意味着回头承认前面一路都在冒险。",
-      "firstCompromise": "先内部盯控风险，不升级停工。",
+      "tagline": "停工意味着承认前面一路都在冒险。",
+      "firstCompromise": "先要求企业内部盯整改，不立即触发正式停工流程。",
       "endingLabel": "还来得及收好",
       "estimatedMinutes": 31,
-      "status": "planned",
-      "availableInMvp": false
+      "status": "playable",
+      "availableInMvp": true
     },
     {
       "id": "lab-safety-officer",
@@ -107,12 +107,12 @@
       "role": "实验室安全员",
       "level": "执行层",
       "moldPrimary": "公开转内部型",
-      "tagline": "问题没有消失，只是被换了个不那么响的名字。",
-      "firstCompromise": "先内部整改，不做正式隐患记录。",
+      "tagline": "问题没有消失，只是被换了一个没那么响的名字。",
+      "firstCompromise": "先做内部整改，不立即登记正式隐患项。",
       "endingLabel": "你知道它还在",
       "estimatedMinutes": 28,
-      "status": "planned",
-      "availableInMvp": false
+      "status": "playable",
+      "availableInMvp": true
     },
     {
       "id": "ward-head-nurse",
@@ -122,11 +122,11 @@
       "level": "协调层",
       "moldPrimary": "稀缺裁量型",
       "tagline": "人手不够的时候，最先被拉长的是风险边界。",
-      "firstCompromise": "先让熟练护士连续顶班。",
+      "firstCompromise": "先让熟练护士连续顶班，不立刻触发病区收缩流程。",
       "endingLabel": "总得有人先扛",
       "estimatedMinutes": 28,
-      "status": "planned",
-      "availableInMvp": false
+      "status": "playable",
+      "availableInMvp": true
     },
     {
       "id": "construction-supervisor",
@@ -136,11 +136,11 @@
       "level": "执行层",
       "moldPrimary": "公开转内部型",
       "tagline": "真正改变轨道的，不是停工令，而是一笔先签的意见。",
-      "firstCompromise": "先签阶段性意见，工序资料后补。",
+      "firstCompromise": "先签阶段性意见，资料以后补齐，不立刻出具正式问题单。",
       "endingLabel": "签字之后",
       "estimatedMinutes": 29,
-      "status": "planned",
-      "availableInMvp": false
+      "status": "playable",
+      "availableInMvp": true
     },
     {
       "id": "street-governance",
@@ -150,11 +150,11 @@
       "level": "执行层",
       "moldPrimary": "规则松绑型",
       "tagline": "熟门熟路的人，总能先拿到一点额外解释空间。",
-      "firstCompromise": "先照顾协调对象，再补名单解释。",
+      "firstCompromise": "先把熟悉对象纳入特殊协调楼栋内部讨论，不直接按分数表出名单。",
       "endingLabel": "规则之外的人情",
       "estimatedMinutes": 27,
-      "status": "planned",
-      "availableInMvp": false
+      "status": "playable",
+      "availableInMvp": true
     },
     {
       "id": "platform-review-lead",
@@ -164,12 +164,11 @@
       "level": "协调层",
       "moldPrimary": "节点压顶型",
       "tagline": "热点流量一来，规则就会被解释成稳定工具。",
-      "firstCompromise": "先按低等级处置，稳住平台秩序。",
+      "firstCompromise": "先按低等级处理，稳住流量秩序，不立即触发高级别升级。",
       "endingLabel": "别让它发酵",
       "estimatedMinutes": 26,
-      "status": "planned",
-      "availableInMvp": false
+      "status": "playable",
+      "availableInMvp": true
     }
   ]
 }
-

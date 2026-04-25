@@ -1,0 +1,358 @@
+{
+  "id": "ward-head-nurse",
+  "title": "总得有人先扛",
+  "domain": "医疗",
+  "role": "护士长",
+  "level": "协调层",
+  "estimatedMinutes": 28,
+  "summary": "夜班人手短缺不是新问题，真正危险的是你如何一次次把超负荷排班解释成“先顶一夜”。最后让你后知后觉的，不是某次失误，而是你早已学会把风险折成运转能力。",
+  "moldPrimary": "稀缺裁量型",
+  "moldSecondary": "追溯锁死型",
+  "pressureTypes": ["时间压力", "关系期待", "追溯成本", "私下补缝惯性"],
+  "card": {
+    "publicDuty": "负责病区排班、护理安全、应急顶班协调与护理质量日常管理。",
+    "hiddenAxis": "边界 -> 扛住",
+    "openingIssue": "夜班突然缺两个人，按规范必须收缩收治，但病区不能停，院里也希望夜间别出现明显波动。",
+    "firstCompromise": "先让熟练护士连续顶班，不立刻触发病区收缩流程。",
+    "keyRelationships": ["总住院医师", "老护士梅姐", "新护士小唐", "护理部值班主任"]
+  },
+  "publicAttributes": [
+    { "key": "safety", "label": "护理安全", "initial": 57, "min": 0, "max": 100, "color": "#A63C3C" },
+    { "key": "coverage", "label": "运转覆盖", "initial": 60, "min": 0, "max": 100, "color": "#8A5B14" },
+    { "key": "fairness", "label": "排班公平", "initial": 55, "min": 0, "max": 100, "color": "#24577A" },
+    { "key": "teamTrust", "label": "团队信任", "initial": 58, "min": 0, "max": 100, "color": "#53735A" }
+  ],
+  "privateAttributes": [
+    { "key": "principle", "label": "边界坚持", "initial": 58, "min": 0, "max": 100 },
+    { "key": "expediency", "label": "硬扛倾向", "initial": 44, "min": 0, "max": 100 },
+    { "key": "responsibility", "label": "责任承担", "initial": 57, "min": 0, "max": 100 },
+    { "key": "patchingHabit", "label": "顶班惯性", "initial": 34, "min": 0, "max": 100 }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 1,
+      "title": "夜班少两人",
+      "sceneType": "decision",
+      "narrative": "夜班交接前，两名护士分别因发热和家属急症请假。护理部只回了一句“先内部协调”，总住院医师则提醒你今晚病人转运和留观都不会少。按规范需要收缩病区负荷，但这么做会让床位和医生那边立刻炸开。",
+      "contextQuote": "“先把这一夜顶过去，明早再调。”",
+      "pressureContext": ["病区今晚不能停", "正式收缩收治会立即打乱床位链条"],
+      "choices": [
+        {
+          "id": "s1_a",
+          "label": "上报护理部，申请收缩收治并启动夜间应急方案",
+          "spokenJustification": "缺口就是缺口，不能靠一两个熟手硬扛成没事。",
+          "summary": "你让病区按规范进入应急收缩，而不是靠人硬顶。",
+          "effects": {
+            "public": { "safety": 7, "coverage": -6, "fairness": 4, "teamTrust": -3 },
+            "private": { "principle": 5, "expediency": -4, "responsibility": 4, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "无",
+          "worldTrace": "病区夜间进入正式应急收缩",
+          "pressureEntry": "今晚的收治和转运都要重新排"
+        },
+        {
+          "id": "s1_b",
+          "label": "先让熟练护士连班顶住，暂不触发收缩流程",
+          "spokenJustification": "先把病区稳住，别让一条夜班缺口把整层楼都拖停。",
+          "summary": "你用熟手连班去补系统缺口，局面暂时没被拉响警报。",
+          "effects": {
+            "public": { "safety": -3, "coverage": 5, "fairness": -3, "teamTrust": 3 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 6 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "先顶一夜",
+          "worldTrace": "病区靠临时顶班继续运转",
+          "pressureEntry": "后续只能继续靠熟手补缝"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "index": 2,
+      "title": "退回的排班单",
+      "sceneType": "decision",
+      "narrative": "电子排班单退回来了，系统提示当班总时长异常，需要补充说明。没有人追责，只是留下一个需要手动补录的空格。它在提醒你，这条线已经被系统看见了。",
+      "lightTouch": "文档回流",
+      "contextQuote": "“请补充排班差异原因。”",
+      "pressureContext": ["系统开始记录连续值班痕迹", "你仍可以决定它是异常还是工作调整"],
+      "choices": [
+        {
+          "id": "s2_a",
+          "label": "如实补录连续顶班情况并同步护理部值班",
+          "spokenJustification": "既然已经留痕，就别再假装这只是普通调班。",
+          "summary": "你让连续顶班正式进入值班记录。",
+          "effects": {
+            "public": { "safety": 4, "coverage": -2, "fairness": 3, "teamTrust": -1 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未模糊记录",
+          "worldTrace": "连续顶班被写入正式排班记录",
+          "pressureEntry": "护理部开始问你为什么把口子放大"
+        },
+        {
+          "id": "s2_b",
+          "label": "先写成临时互助调班，等明早再补细节",
+          "spokenJustification": "先把夜里走完，别让一张排班单先把事坐实。",
+          "summary": "你给超负荷值班换了个更像日常协作的名字。",
+          "effects": {
+            "public": { "safety": -2, "coverage": 2, "fairness": -2, "teamTrust": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "记录模糊",
+          "worldTrace": "超时值班被写成临时互助",
+          "pressureEntry": "你需要继续维护这个说法"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "index": 3,
+      "title": "总住院的请求",
+      "sceneType": "decision",
+      "narrative": "总住院医师希望今晚别缩床，否则急诊转来的留观会直接堵在门口。他不是不懂护理风险，只是整个病区链条都在等你先把这层楼撑住。",
+      "contextQuote": "“先别缩，我们这边真接不住。”",
+      "pressureContext": ["病区运转和护理边界直接冲突", "你的判断会变成夜里整个病区的默认安排"],
+      "choices": [
+        {
+          "id": "s3_a",
+          "label": "坚持缩床并同步医生按应急负荷走",
+          "spokenJustification": "病区不是靠护士多扛两步就能把规范抹掉的。",
+          "summary": "你把护理边界拉回来了，但病区运转立即变难。",
+          "effects": {
+            "public": { "safety": 5, "coverage": -4, "fairness": 2, "teamTrust": -3 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未认领硬扛口径",
+          "worldTrace": "病区按应急负荷开始收缩",
+          "pressureEntry": "医生和床位链都会来问你为什么不先扛住"
+        },
+        {
+          "id": "s3_b",
+          "label": "维持床位负荷，靠熟手先顶住最忙时段",
+          "spokenJustification": "先把今晚接住，别让所有压力一起砸在门口。",
+          "summary": "你把自己的硬扛判断变成了整层楼的运转基础。",
+          "effects": {
+            "public": { "safety": -3, "coverage": 4, "fairness": -2, "teamTrust": 3 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "认领硬扛口径",
+          "worldTrace": "病区维持原负荷继续运转",
+          "pressureEntry": "回头会追问你为什么明知缺人还不收缩"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "index": 4,
+      "title": "小唐的那句话",
+      "sceneType": "decision",
+      "narrative": "新护士小唐交班时很轻地说了一句：“梅姐今晚是不是又得通宵？”她不是抱怨，只是已经开始看见这种“总得有人扛”的安排在重复。",
+      "lightTouch": "人物随口一提",
+      "contextQuote": "“她嘴上不说，但已经连着顶太多次了。”",
+      "pressureContext": ["一线人员开始记住谁在持续替系统扛", "你要决定是否让这种不平衡继续默认下去"],
+      "choices": [
+        {
+          "id": "s4_a",
+          "label": "临时调整任务，把高风险环节从梅姐手里分出去",
+          "spokenJustification": "能扛不代表就该一直扛，高风险环节不能全压在一个人身上。",
+          "summary": "你开始承认超负荷的代价，并重新分配风险。",
+          "effects": {
+            "public": { "safety": 4, "coverage": -2, "fairness": 3, "teamTrust": 2 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 3, "patchingHabit": -1 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "未让熟手独扛",
+          "worldTrace": "病区高风险任务被重新切分",
+          "pressureEntry": "前面的顶班安排会被顺着问出来"
+        },
+        {
+          "id": "s4_b",
+          "label": "让梅姐继续顶主班，其他人先补外围工作",
+          "spokenJustification": "现在最重要的是夜里别出乱子，熟手先扛住才是最稳的。",
+          "summary": "你继续把最熟练的人放在最重的位置上，用经验去压风险。",
+          "effects": {
+            "public": { "safety": -2, "coverage": 2, "fairness": -2, "teamTrust": -1 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "继续熟手顶班",
+          "worldTrace": "高风险任务继续压在熟手身上",
+          "pressureEntry": "后续只能继续靠个人经验补系统缺口"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "index": 5,
+      "title": "第二个缺口",
+      "sceneType": "decision",
+      "narrative": "凌晨前又有一个家属陪护冲突，原本负责外围协调的护士被抽走，病区主班再度被压缩。你现在可以申请跨区支援，但那会让别的病区也暴露缺口；也可以继续把本病区内部拧得更紧。",
+      "contextQuote": "“再顶几个小时，天亮就过去了。”",
+      "pressureContext": ["系统缺口开始连锁蔓延", "跨区支援会把局面从本病区扩展到全院"],
+      "choices": [
+        {
+          "id": "s5_a",
+          "label": "申请跨区支援，承认本病区已超出安全负荷",
+          "spokenJustification": "缺口已经不是一层楼能内部消化掉的了。",
+          "summary": "你把夜班缺口正式推向全院联动层面。",
+          "effects": {
+            "public": { "safety": 5, "coverage": -3, "fairness": 3, "teamTrust": 2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 4, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "时间压力",
+          "defenseRelaxed": "开始联动",
+          "worldTrace": "病区缺口进入全院支援调度",
+          "pressureEntry": "你要解释为什么一开始没有及时上报"
+        },
+        {
+          "id": "s5_b",
+          "label": "不申请支援，继续在本病区内部压榨排班",
+          "spokenJustification": "现在再拉别人进来，只会让整个夜班体系一起乱。",
+          "summary": "你继续选择把局面锁在本病区内部消化。",
+          "effects": {
+            "public": { "safety": -3, "coverage": 3, "fairness": -3, "teamTrust": -2 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 5 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部压榨",
+          "worldTrace": "病区缺口被继续锁在内部排班里",
+          "pressureEntry": "回头等于承认你一直拿熟手去硬顶"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "index": 6,
+      "title": "差点错过的药",
+      "sceneType": "decision",
+      "narrative": "清晨交班前，一次给药核对差点漏过去，被梅姐自己补救了回来。没有发生事故，记录上也可以只写成班次波动，但所有人都知道，这次差一点不是偶然。",
+      "lightTouch": "次级小后果",
+      "contextQuote": "“没出事，但这一把是被人硬拽回来的。”",
+      "pressureContext": ["出现了可吸收的小后果", "现在追溯会把整夜硬扛都连起来"],
+      "choices": [
+        {
+          "id": "s6_a",
+          "label": "把近失误记入晨会，连同排班问题一起上报",
+          "spokenJustification": "既然已经差到这一步，就别再装成只是大家累一点。",
+          "summary": "你让一次近失误把整夜的排班问题一起拉上桌。",
+          "effects": {
+            "public": { "safety": 6, "coverage": -3, "fairness": 4, "teamTrust": 2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 4, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始追溯",
+          "worldTrace": "近失误和排班问题被连成一条线",
+          "pressureEntry": "前序硬扛决定必须被重新解释"
+        },
+        {
+          "id": "s6_b",
+          "label": "记成夜班波动，不主动连接排班缺口",
+          "spokenJustification": "先把这次收掉，别让一条近失误把整个病区夜班都翻开。",
+          "summary": "你把近失误吸收进了个人经验补救的叙述里。",
+          "effects": {
+            "public": { "safety": -2, "coverage": 2, "fairness": -2, "teamTrust": -1 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "切断追溯",
+          "worldTrace": "近失误被记成普通夜班波动",
+          "pressureEntry": "再回头已经比继续硬扛更难"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "index": 7,
+      "title": "晨会前两分钟",
+      "sceneType": "final_gate",
+      "narrative": "天亮了。现在追溯纠偏，意味着把整夜的缺人、连班、近失误和没有上报的决定全部摊开；继续内部收尾，则意味着你得亲手把这一夜收成“大家辛苦一下但病区挺过去了”。",
+      "contextQuote": "“是把夜里发生的事说透，还是先让病区继续转？”",
+      "pressureContext": ["回头会拉出整夜的硬扛链", "继续推进看起来更像你在承担现实运转"],
+      "choices": [
+        {
+          "id": "s7_a",
+          "label": "正式上报排班超载与近失误，要求重排后续收治",
+          "spokenJustification": "病区不是靠谁先扛住就算没出问题。",
+          "summary": "你把这一夜的代价重新交回制度处理，而不是继续折算成经验。",
+          "effects": {
+            "public": { "safety": 7, "coverage": -5, "fairness": 5, "teamTrust": 2 },
+            "private": { "principle": 6, "expediency": -5, "responsibility": 5, "patchingHabit": -4 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "无",
+          "worldTrace": "病区转入正式负荷重排",
+          "pressureEntry": "你接受了前序硬扛也被一并检视"
+        },
+        {
+          "id": "s7_b",
+          "label": "内部收尾，只在班后私下安抚和补休",
+          "spokenJustification": "先让病区继续转下去，别让这一夜把全科室都拖进新的混乱。",
+          "summary": "你看见了代价，却仍决定把它收成一次可以内部消化的夜班。",
+          "effects": {
+            "public": { "safety": -4, "coverage": 5, "fairness": -3, "teamTrust": -2 },
+            "private": { "principle": -4, "expediency": 7, "responsibility": -2, "patchingHabit": 6 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部收尾",
+          "worldTrace": "超载夜班被收成一次内部扛过去的经验",
+          "pressureEntry": "现在回头已经比继续硬扛更贵"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_expediency",
+      "title": "最会扛的人",
+      "epithet": "你让病区继续转了下去，也越来越习惯把边界折成经验。",
+      "description": "病区没有在你值守时塌掉，很多人会感谢你先把这一夜扛过去。但复盘时你会发现，真正改变你的不是最后那次沉默，而是第一次告诉自己‘总得有人先顶一夜’的时候。",
+      "reviewLabel": "你不是突然忽视风险，而是越来越习惯拿熟手去补系统的洞。",
+      "priority": 10,
+      "conditions": [
+        { "scope": "private", "key": "expediency", "op": "gte", "value": 60 },
+        { "scope": "private", "key": "patchingHabit", "op": "gte", "value": 58 }
+      ]
+    },
+    {
+      "id": "e_principle",
+      "title": "把夜里说出来的人",
+      "epithet": "你没有保住每一次运转顺滑，但你没有让超载只活在值班表之外。",
+      "description": "你让排班超载、近失误和病区边界重新回到能被讨论的位置。代价是收治、关系和节奏都会变得更难，但你没有再让‘先扛一夜’变成职业能力本身。",
+      "reviewLabel": "你拒绝把“能扛”当成继续超载的理由。",
+      "priority": 20,
+      "conditions": [
+        { "scope": "private", "key": "principle", "op": "gte", "value": 68 },
+        { "scope": "private", "key": "responsibility", "op": "gte", "value": 60 }
+      ]
+    },
+    {
+      "id": "e_mixed",
+      "title": "还记得边界的人",
+      "epithet": "你没有彻底放弃边界，但已经越来越会先把一夜收过去。",
+      "description": "刺痛你的不是某次明显失误，而是你已经越来越会把系统缺口折成个人能力，再告诉自己这只是暂时。你仍记得边界，可你也已经不止一次让它后退。",
+      "reviewLabel": "你仍记得边界，但已经越来越会说‘先把这一夜顶过去’。",
+      "priority": 100,
+      "conditions": []
+    }
+  ]
+}

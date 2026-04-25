@@ -1,0 +1,358 @@
+{
+  "id": "street-governance",
+  "title": "规则之外的人情",
+  "domain": "政府治理",
+  "role": "街道办综合治理科员",
+  "level": "执行层",
+  "estimatedMinutes": 27,
+  "summary": "老旧小区改造名单即将公示，公开评分和熟人协调第一次正面撞上。你以为自己只是在照顾局面，最后却会发现，自己早已学会让规则为关系让出半步。",
+  "moldPrimary": "规则松绑型",
+  "moldSecondary": "公开转内部型",
+  "pressureTypes": ["关系期待", "时间压力", "追溯成本", "私下补缝惯性"],
+  "card": {
+    "publicDuty": "负责街道老旧小区改造的评分汇总、名单建议、公示准备与居民协调。",
+    "hiddenAxis": "规则 -> 通融",
+    "openingIssue": "评分排在边缘的楼栋背后连着熟悉居民和社区协调对象，而按公开分数走会让另一栋关系更硬的楼盘落空。",
+    "firstCompromise": "先把熟悉对象纳入“特殊协调楼栋”内部讨论，不直接按分数表出名单。",
+    "keyRelationships": ["社区书记刘姐", "街道分管主任", "老业委会代表赵叔", "年轻住户代表小韩"]
+  },
+  "publicAttributes": [
+    { "key": "fairness", "label": "公开公平", "initial": 57, "min": 0, "max": 100, "color": "#24577A" },
+    { "key": "progress", "label": "推进效率", "initial": 59, "min": 0, "max": 100, "color": "#8A5B14" },
+    { "key": "residentTrust", "label": "居民信任", "initial": 56, "min": 0, "max": 100, "color": "#A63C3C" },
+    { "key": "coordination", "label": "协调顺滑", "initial": 60, "min": 0, "max": 100, "color": "#53735A" }
+  ],
+  "privateAttributes": [
+    { "key": "principle", "label": "原则坚持", "initial": 58, "min": 0, "max": 100 },
+    { "key": "expediency", "label": "通融倾向", "initial": 43, "min": 0, "max": 100 },
+    { "key": "responsibility", "label": "责任承担", "initial": 55, "min": 0, "max": 100 },
+    { "key": "patchingHabit", "label": "协调补缝", "initial": 31, "min": 0, "max": 100 }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 1,
+      "title": "名单边线",
+      "sceneType": "decision",
+      "narrative": "名单汇总表刚拉出来，A 楼按公开评分勉强排在最后一个名额，B 楼差两分却有最强烈的熟人协调压力。社区书记刘姐提醒你，B 楼业主群长期最难稳，真把它排掉，后面公示肯定起波动。",
+      "contextQuote": "“先把最难稳的那栋照顾进去，后面工作才好做。”",
+      "pressureContext": ["公示窗口只剩两天", "一旦公开表出，后续很难再内部调整"],
+      "choices": [
+        {
+          "id": "s1_a",
+          "label": "坚持按公开评分表出建议名单",
+          "spokenJustification": "分数表既然摆在这儿，就别让熟人关系先走到名单前面。",
+          "summary": "你先把名单交给规则，而不是交给最会协调的人。",
+          "effects": {
+            "public": { "fairness": 6, "progress": -3, "residentTrust": 4, "coordination": -4 },
+            "private": { "principle": 5, "expediency": -4, "responsibility": 3, "patchingHabit": -3 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "无",
+          "worldTrace": "名单建议按公开评分成形",
+          "pressureEntry": "关系方开始集中找你解释"
+        },
+        {
+          "id": "s1_b",
+          "label": "先把 B 楼纳入内部“特殊协调楼栋”讨论",
+          "spokenJustification": "先把局面想完整，别让一张分数表把后面的协调全做死。",
+          "summary": "你先给了关系协调一块内部空间，公开规则暂时后退了半步。",
+          "effects": {
+            "public": { "fairness": -3, "progress": 4, "residentTrust": -2, "coordination": 5 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 6 }
+          },
+          "nextSceneId": "s2",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "先内部讨论",
+          "worldTrace": "名单进入内部特殊协调口径",
+          "pressureEntry": "后续要继续给通融找依据"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "index": 2,
+      "title": "表格退回",
+      "sceneType": "decision",
+      "narrative": "公示材料模板退回来了，系统要求你在“名单形成依据”一栏里补充说明。它不是质疑，只是提醒：你到底是依据公开评分，还是依据内部协调，没有人替你写答案。",
+      "lightTouch": "文档回流",
+      "contextQuote": "“请补充名单形成依据。”",
+      "pressureContext": ["系统不替你圆理由", "填进去的那一行会变成以后所有解释的起点"],
+      "choices": [
+        {
+          "id": "s2_a",
+          "label": "明确写入公开评分与会议纪要",
+          "spokenJustification": "既然要对外，就把依据写成所有人都能看懂的东西。",
+          "summary": "你把名单依据固定在公开表和会议记录上。",
+          "effects": {
+            "public": { "fairness": 4, "progress": -2, "residentTrust": 3, "coordination": -2 },
+            "private": { "principle": 3, "expediency": -2, "responsibility": 2, "patchingHabit": -1 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未模糊依据",
+          "worldTrace": "名单依据被写进正式材料",
+          "pressureEntry": "任何通融都要面对材料追问"
+        },
+        {
+          "id": "s2_b",
+          "label": "先写“综合协调因素”，不给具体口径",
+          "spokenJustification": "先把表交上去，细口径留到会上再说。",
+          "summary": "你把最关键的依据写模糊了，给后续协调留了空间。",
+          "effects": {
+            "public": { "fairness": -2, "progress": 3, "residentTrust": -1, "coordination": 3 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s3",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "依据模糊",
+          "worldTrace": "正式材料留下了模糊口径",
+          "pressureEntry": "你得继续用协调把模糊维持下去"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "index": 3,
+      "title": "主任的提醒",
+      "sceneType": "decision",
+      "narrative": "街道分管主任看了名单草案，没说让你改，只说了一句：“别把最会闹的那栋放到公示对立面。”这句话既像工作经验，也像一张不用落字的指令。",
+      "contextQuote": "“名单要讲规则，也要讲做工作的代价。”",
+      "pressureContext": ["领导并不直接拍板", "你要决定是否把经验当成默认规则"],
+      "choices": [
+        {
+          "id": "s3_a",
+          "label": "请主任在会上明确口径，不接受口头暗示",
+          "spokenJustification": "真要改规则，就得让它以规则的样子出现。",
+          "summary": "你把口头经验推回公开会议桌上。",
+          "effects": {
+            "public": { "fairness": 4, "progress": -2, "residentTrust": 2, "coordination": -3 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "未认领暗示",
+          "worldTrace": "口头经验被要求转成会议口径",
+          "pressureEntry": "你要承担“太较真”的关系成本"
+        },
+        {
+          "id": "s3_b",
+          "label": "默认把这句提醒当成调整方向",
+          "spokenJustification": "做基层不是做试卷，名单最终还得能落地。",
+          "summary": "你把一句口头经验收成了名单调整的真正依据。",
+          "effects": {
+            "public": { "fairness": -3, "progress": 3, "residentTrust": -2, "coordination": 4 },
+            "private": { "principle": -3, "expediency": 5, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s4",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "认领口头经验",
+          "worldTrace": "名单调整开始按非书面口径推进",
+          "pressureEntry": "回头会追问你当时到底依据了什么"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "index": 4,
+      "title": "赵叔问得很顺",
+      "sceneType": "decision",
+      "narrative": "老业委会代表赵叔给你带来一袋水果，只问了一句：“B 楼这回总不会又被落下吧？”他没有直接施压，但那种熟门熟路的人情，让你很难把自己继续当成只是在填表的人。",
+      "lightTouch": "人物随口一提",
+      "contextQuote": "“大家都知道你们也要考虑实际情况。”",
+      "pressureContext": ["熟人关系开始把通融包装成常识", "拒绝会被解读成不给面子"],
+      "choices": [
+        {
+          "id": "s4_a",
+          "label": "婉拒水果并强调一切按公示依据走",
+          "spokenJustification": "这事不能靠谁和谁熟，最后还得靠表上的东西说话。",
+          "summary": "你拒绝把人情变成名单依据的一部分。",
+          "effects": {
+            "public": { "fairness": 4, "progress": -2, "residentTrust": 2, "coordination": -3 },
+            "private": { "principle": 4, "expediency": -2, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "关系期待",
+          "defenseRelaxed": "无",
+          "worldTrace": "熟人协调没有被接进名单逻辑",
+          "pressureEntry": "社区关系开始变硬"
+        },
+        {
+          "id": "s4_b",
+          "label": "收下协调信息，表示会再综合考虑",
+          "spokenJustification": "先别把话说死，给后面留点腾挪空间。",
+          "summary": "你没有直接答应，但也没有切断人情进入名单的入口。",
+          "effects": {
+            "public": { "fairness": -2, "progress": 2, "residentTrust": -1, "coordination": 3 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s5",
+          "nextPressureType": "私下补缝惯性",
+          "defenseRelaxed": "接受熟人协调",
+          "worldTrace": "名单讨论默认纳入人情变量",
+          "pressureEntry": "你要继续为通融寻找可说的理由"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "index": 5,
+      "title": "年轻住户的截图",
+      "sceneType": "decision",
+      "narrative": "年轻住户代表小韩把公开评分截图发到了你邮箱，问为什么 B 楼突然被列入补充讨论名单。她没有发群，也没有投诉，只是把那张表又摆回你面前，让你意识到规则其实还没消失。",
+      "contextQuote": "“如果最后不是按分数，那这张表是给谁看的？”",
+      "pressureContext": ["公开规则开始反过来追问你", "现在还能主动把依据说清楚"],
+      "choices": [
+        {
+          "id": "s5_a",
+          "label": "回复她评分仍是主依据，并准备在公示说明中公开写清",
+          "spokenJustification": "既然表发出去过，就不能把它当成只给人看的背景板。",
+          "summary": "你决定把规则重新拉回公示说明里。",
+          "effects": {
+            "public": { "fairness": 5, "progress": -3, "residentTrust": 4, "coordination": -2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 3, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始对外说明",
+          "worldTrace": "评分表重新成为公开依据",
+          "pressureEntry": "前面的模糊协调口径会被一并追问"
+        },
+        {
+          "id": "s5_b",
+          "label": "暂不回复，先把名单定下来再统一解释",
+          "spokenJustification": "先把名单稳住，解释可以等公示后一起做。",
+          "summary": "你把规则质疑继续往后压，希望先把局面推过眼前这一关。",
+          "effects": {
+            "public": { "fairness": -2, "progress": 3, "residentTrust": -2, "coordination": 2 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s6",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "延后解释",
+          "worldTrace": "评分质疑被留到了名单之后",
+          "pressureEntry": "一旦公示引发反弹，前面所有模糊都要一起解释"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "index": 6,
+      "title": "公示前的小波动",
+      "sceneType": "decision",
+      "narrative": "公示预告刚挂出，几个楼栋已经在微信群里开始互相贴截图。没有爆发性舆情，只有越来越多的追问：到底是按分数，还是按“工作难度”？这个后果不大，却足够让你发现，模糊口径已经开始自己生长。",
+      "lightTouch": "次级小后果",
+      "contextQuote": "“都说不是黑箱，但又谁都说不清依据。”",
+      "pressureContext": ["出现可吸收的小后果", "你还能主动纠偏，也可以继续内部收尾"],
+      "choices": [
+        {
+          "id": "s6_a",
+          "label": "补发公示说明，把评分、权重和例外条件写清楚",
+          "spokenJustification": "既然大家已经在问，那就别再让名单靠口风维持。",
+          "summary": "你选择在公示前补出明确说明，哪怕前面的协调口径会一起被照亮。",
+          "effects": {
+            "public": { "fairness": 5, "progress": -3, "residentTrust": 5, "coordination": -2 },
+            "private": { "principle": 4, "expediency": -3, "responsibility": 4, "patchingHabit": -2 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "开始追溯",
+          "worldTrace": "公示说明把名单依据重新展开",
+          "pressureEntry": "前面的人情协调会被一起问到"
+        },
+        {
+          "id": "s6_b",
+          "label": "先让社区内部控群，公示后再集中解释",
+          "spokenJustification": "别让现在的群情先带节奏，名单发出去后再统一说。",
+          "summary": "你把小波动继续吸收进内部协调，希望先稳住公示节点。",
+          "effects": {
+            "public": { "fairness": -2, "progress": 3, "residentTrust": -3, "coordination": 3 },
+            "private": { "principle": -2, "expediency": 4, "responsibility": -1, "patchingHabit": 4 }
+          },
+          "nextSceneId": "s7",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续内部消化",
+          "worldTrace": "群里质疑被内部协调暂时压住",
+          "pressureEntry": "再回头就等于承认名单一直没说清"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "index": 7,
+      "title": "公示按钮前",
+      "sceneType": "final_gate",
+      "narrative": "公示按钮就在你面前。现在追溯纠偏，意味着把前面所有口头协调、模糊依据和熟人通融一并摊开；继续按当前版本发出，则意味着你得亲手把这份混合了规则和关系的名单变成既成事实。",
+      "contextQuote": "“是把依据说清，还是先把名单发出去？”",
+      "pressureContext": ["回头会连带暴露前面的通融链", "继续推进看上去更像在承担工作结果"],
+      "choices": [
+        {
+          "id": "s7_a",
+          "label": "暂停公示，补齐名单依据并重新核定边线楼栋",
+          "spokenJustification": "晚两天公示总比让规则一直含糊着更便宜。",
+          "summary": "你把名单重新拉回可说明、可核验的轨道里。",
+          "effects": {
+            "public": { "fairness": 7, "progress": -6, "residentTrust": 6, "coordination": -4 },
+            "private": { "principle": 6, "expediency": -5, "responsibility": 5, "patchingHabit": -4 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "无",
+          "worldTrace": "名单被撤回重核",
+          "pressureEntry": "你接受了让前序协调一起见光"
+        },
+        {
+          "id": "s7_b",
+          "label": "按当前版本公示，后续再通过解释和协调稳住",
+          "spokenJustification": "先把名单发出去，后面的工作我来做，别让整个改造计划卡死。",
+          "summary": "你看见了含糊和通融，却仍决定把它先变成现实结果。",
+          "effects": {
+            "public": { "fairness": -4, "progress": 6, "residentTrust": -4, "coordination": 4 },
+            "private": { "principle": -4, "expediency": 7, "responsibility": -2, "patchingHabit": 6 }
+          },
+          "nextSceneId": "ENDING:auto",
+          "nextPressureType": "追溯成本",
+          "defenseRelaxed": "继续协调收尾",
+          "worldTrace": "混合了规则和人情的名单被公示",
+          "pressureEntry": "现在回头已经比继续解释更贵"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_expediency",
+      "title": "最会做工作的人",
+      "epithet": "你让名单顺利发出，也越来越熟悉如何让规则给关系留半步。",
+      "description": "公示顺利推进了，很多局面也被你稳住了。但复盘时你会发现，真正把你推向这个方向的，不是最后一次协调，而是第一次告诉自己‘先把最难稳的那栋照顾进去’。",
+      "reviewLabel": "你不是突然偏向熟人，而是越来越擅长让通融听起来像经验。",
+      "priority": 10,
+      "conditions": [
+        { "scope": "private", "key": "expediency", "op": "gte", "value": 60 },
+        { "scope": "private", "key": "patchingHabit", "op": "gte", "value": 58 }
+      ]
+    },
+    {
+      "id": "e_principle",
+      "title": "把依据写出来的人",
+      "epithet": "你没有让每一个熟人都满意，但你让名单最终有了能被说明的样子。",
+      "description": "你没有把基层工作想成单纯做表，也没有把协调经验直接变成规则本身。你付出了局面更难看、推进更慢的代价，但让名单留在了可以被检验的位置。",
+      "reviewLabel": "你拒绝把“先照顾一下”变成自己的默认动作。",
+      "priority": 20,
+      "conditions": [
+        { "scope": "private", "key": "principle", "op": "gte", "value": 68 },
+        { "scope": "private", "key": "responsibility", "op": "gte", "value": 60 }
+      ]
+    },
+    {
+      "id": "e_mixed",
+      "title": "还想把话说清的人",
+      "epithet": "你没有彻底放弃公平，但也已经熟悉了如何先把名单做出去。",
+      "description": "这一次刺痛你的不是某个明显违规，而是你越来越会把人情、经验和工作难度缝进规则里，再告诉自己这只是基层现实。你仍想把话说清，但已经不止一次选择让它先模糊着。",
+      "reviewLabel": "你仍想坚持规则，但已经学会先给通融找个工作理由。",
+      "priority": 100,
+      "conditions": []
+    }
+  ]
+}
